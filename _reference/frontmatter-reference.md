@@ -43,7 +43,22 @@ features:
 ```
 {: data-title="index.md"}
 
-Action buttons support two themes: `brand` (solid, primary color) and `alt` (outlined, secondary). Feature cards can optionally include `link` and `link_text` to make them clickable.
+Action buttons support two themes: `brand` (solid, primary color) and `alt` (outlined, secondary).
+
+An action with `star: true` is the GitHub Star button from `jekyll_vitepress.github_star`, with the live star count, in that position. Use it in place of a plain GitHub action:
+
+```yaml
+  actions:
+    - theme: brand
+      text: Get Started
+      link: /getting-started/
+    - star: true
+```
+{: data-title="index.md"}
+
+If the star button is disabled or has no repository, a `star: true` action with a `link` shows as an ordinary button, and one without a `link` is left out.
+
+Feature cards can optionally include `link` and `link_text` to make them clickable.
 
 ## Optional page keys
 

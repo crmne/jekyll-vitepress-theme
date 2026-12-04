@@ -1,0 +1,78 @@
+# frozen_string_literal: true
+
+require 'tmpdir'
+require_relative 'test_helper'
+
+class HeroStarTest < Minitest::Test
+  FIXTURE = File.expand_path('fixtures/hero_star_site', __dir__)
+  HERO_STAR = 'VPButton medium alt VPMetricButton VPMetricButtonGithub VPHeroStar'
+
+  def test_hero_without_a_star_action_has_no_star_button
+    build do |pages|
+      refute_includes pages.fetch('index'), HERO_STAR
+      assert_includes pages.fetch('index'), 'Get started'
+    end
+  end
+
+  def test_star_action_places_the_star_where_it_stands
+    build do |pages|
+      swap = pages.fetch('swap')
+      assert_equal 1, swap.scan(HERO_STAR).length
+      assert_operator swap.index('Get started'), :<, swap.index(HERO_STAR)
+      assert_operator swap.index(HERO_STAR), :<, swap.index('After the star')
+      assert_includes swap, 'href="https://github.com/you/project"'
+      assert_includes swap, 'data-github-star-repo="you/project"'
+      assert_includes swap, 'data-github-star-show-count="true"'
+      assert_match(%r{<span class="VPMetricButtonCount" data-vp-github-star-count aria-hidden="true">\.\.\.</span>}, swap)
+    end
+  end
+
+  def test_star_action_replaces_its_own_link
+    build do |pages|
+      fallback = pages.fetch('fallback')
+      assert_includes fallback, HERO_STAR
+      assert_equal 1, fallback.scan('<div class="action">').length
+    end
+  end
+
+  def test_star_action_hides_the_count_when_show_count_is_false
+    build('show_count' => false) do |pages|
+      swap = pages.fetch('swap')
+      assert_includes swap, HERO_STAR
+      assert_includes swap, 'data-github-star-show-count="false"'
+      assert_match(%r{data-vp-github-star-count aria-hidden="true" hidden></span>}, swap)
+    end
+  end
+
+  def test_star_action_falls_back_to_its_link_when_the_star_is_disabled
+    build('enabled' => false) do |pages|
+      refute_includes pages.fetch('swap'), HERO_STAR
+      assert_equal 2, pages.fetch('swap').scan('<div class="action">').length
+      assert_includes pages.fetch('fallback'), 'href="https://github.com/you/project"'
+      refute_includes pages.fetch('fallback'), HERO_STAR
+    end
+  end
+
+  private
+
+  def build(star = {})
+    Dir.mktmpdir('jekyll-vitepress-hero-star') do |destination|
+      base = Jekyll.configuration('config' => File.join(FIXTURE, '_config.yml'), 'quiet' => true)
+      github_star = base['jekyll_vitepress']['github_star'].merge(star)
+      config = Jekyll.configuration(
+        'config' => File.join(FIXTURE, '_config.yml'),
+        'source' => FIXTURE,
+        'destination' => destination,
+        'quiet' => true,
+        'disable_disk_cache' => true,
+        'jekyll_vitepress' => base['jekyll_vitepress'].merge('github_star' => github_star)
+      )
+      Jekyll::Site.new(config).process
+      yield({
+        'index' => File.read(File.join(destination, 'index.html')),
+        'swap' => File.read(File.join(destination, 'swap', 'index.html')),
+        'fallback' => File.read(File.join(destination, 'fallback', 'index.html'))
+      })
+    end
+  end
+end

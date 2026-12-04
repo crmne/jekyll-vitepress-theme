@@ -14,7 +14,7 @@ Extensions to VitePress are optional features that go beyond baseline VitePress 
 
 These features are not part of baseline VitePress:
 
-- **[GitHub star widget]({% link _introduction/configuration.md %}#github-and-rubygems-buttons):** a navbar or page-level button showing a live star count from the GitHub API, configured via `jekyll_vitepress.github_star`.
+- **[GitHub star widget]({% link _introduction/configuration.md %}#github-and-rubygems-buttons):** a navbar or page-level button showing a live star count from the GitHub API, configured via `jekyll_vitepress.github_star`. A home hero action with `star: true` shows a large Star button in the hero as well.
 - **[GitHub Sponsors widget]({% link _introduction/configuration.md %}#github-and-rubygems-buttons):** a navbar or page-level button linking to GitHub Sponsors or a custom sponsorship URL, configured via `jekyll_vitepress.github_sponsor`.
 - **[RubyGems downloads button]({% link _core_features/callouts-labels-buttons.md %}#rubygems-downloads-button):** a reusable page-level button showing live gem download counts from the RubyGems API, configured via `jekyll_vitepress.gem_downloads`.
 - **[Just the Docs-style callouts]({% link _core_features/callouts-labels-buttons.md %}#callouts):** kramdown attribute syntax such as `{: .note }` rendered with VitePress-style custom block UI.

@@ -19,6 +19,7 @@ hero:
     - theme: alt
       text: Read the Story
       link: https://paolino.me/ruby-deserves-beautiful-documentation/
+    - star: true
   image:
     src: /assets/images/theme/vitepress-logo-large.svg
     alt: Jekyll VitePress Theme

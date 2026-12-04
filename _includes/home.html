@@ -1,6 +1,14 @@
 {% assign home_hero = page.hero %}
 {% assign home_features = page.features %}
 {% assign home_body = include.content | strip %}
+{% assign hero_star_available = false %}
+{% assign hero_star_config = site.jekyll_vitepress.github_star %}
+{% if hero_star_config and hero_star_config.enabled != false %}
+  {% assign hero_star_repository = hero_star_config.repository | default: hero_star_config.repo %}
+  {% if hero_star_repository %}
+    {% assign hero_star_available = true %}
+  {% endif %}
+{% endif %}
 
 <div class="VPHome">
   {% if home_hero %}
@@ -33,11 +41,17 @@
           {% if home_hero.actions and home_hero.actions.size > 0 %}
             <div class="actions">
               {% for action in home_hero.actions %}
-                <div class="action">
-                  <a class="VPButton medium {{ action.theme | default: 'brand' }}" {% include link_attrs.html href=action.link target=action.target rel=action.rel %}>
-                    {{ action.text }}
-                  </a>
-                </div>
+                {% if action.star == true and hero_star_available %}
+                  <div class="action">
+                    {% include github_star_button.html variant='hero' %}
+                  </div>
+                {% elsif action.star != true or action.link %}
+                  <div class="action">
+                    <a class="VPButton medium {{ action.theme | default: 'brand' }}" {% include link_attrs.html href=action.link target=action.target rel=action.rel %}>
+                      {{ action.text }}
+                    </a>
+                  </div>
+                {% endif %}
               {% endfor %}
             </div>
           {% endif %}

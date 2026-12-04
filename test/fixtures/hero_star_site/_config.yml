@@ -1,0 +1,13 @@
+title: Hero Star Docs
+url: https://docs.example.test
+
+theme: jekyll-vitepress-theme
+plugins:
+  - jekyll-vitepress-theme
+
+jekyll_vitepress:
+  github_star:
+    enabled: true
+    repository: you/project
+    text: Star
+    show_count: true

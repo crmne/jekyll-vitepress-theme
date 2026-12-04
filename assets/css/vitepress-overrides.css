@@ -1147,6 +1147,15 @@ body.vp-search-open {
   display: none !important;
 }
 
+.VPButton.VPHeroStar {
+  gap: 8px;
+}
+
+.VPButton.VPHeroStar .VPMetricButtonIcon {
+  width: 18px;
+  height: 18px;
+}
+
 .vp-doc p:has(> .VPMetricButton) {
   display: inline-block;
   margin: 8px 8px 8px 0;
