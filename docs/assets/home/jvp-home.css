@@ -20,22 +20,21 @@
   margin-right: auto;
 }
 
-/* Hero: centred like the other project sites, with a wide line. */
-.VPHome .VPHero { padding-bottom: 24px; }
-.VPHome .VPHero .container { justify-content: center; }
-.VPHome .VPHero .main { max-width: 1040px; width: 100%; margin: 0 auto; text-align: center; }
-.VPHome .VPHero .heading { align-items: center; }
-.VPHome .VPHero .name,
-.VPHome .VPHero .text { max-width: none; margin-left: auto; margin-right: auto; text-wrap: balance; }
-.VPHome .VPHero .tagline { max-width: 680px; margin-left: auto; margin-right: auto; text-wrap: balance; }
-.VPHome .VPHero .actions { justify-content: center; }
+/* The theme centres the install hero. The meta line below it sits outside
+   the hero, so the hero's bottom padding goes and the line takes step 1. */
+.VPHome .VPHero { padding-bottom: 0; }
 @media (min-width: 481px) { .VPHome .VPHeroInstallCommand { font-size: 17px; } }
 
 .jvp .jvp-start {
   justify-content: center;
   max-width: none;
-  margin: -16px auto 0;
+  /* Step 1 of the theme's hero scale, under the Star and Sponsor row. */
+  margin: 12px auto 0;
   text-align: center;
+}
+
+@media (min-width: 640px) {
+  .jvp .jvp-start { margin-top: 16px; }
 }
 
 
