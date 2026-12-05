@@ -6,6 +6,11 @@ permalink: /
 markdown_styles: false
 seo:
   title: Jekyll Documentation Theme
+  image:
+    path: /docs/assets/home/social-card.png
+    alt: "Jekyll VitePress Theme: Ruby Deserves Beautiful Documentation, beside a docs page built with it"
+    width: 1200
+    height: 630
 hero:
   name: Jekyll VitePress Theme
   text: Ruby Deserves Beautiful Documentation

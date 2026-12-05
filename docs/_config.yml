@@ -66,6 +66,14 @@ defaults:
 jekyll_vitepress:
   seo:
     page_type: Article
+    software:
+      name: Jekyll VitePress Theme
+      repository: https://github.com/crmne/jekyll-vitepress-theme
+      language: Ruby
+      runtime: Jekyll
+      license: https://opensource.org/licenses/MIT
+      same_as:
+        - https://rubygems.org/gems/jekyll-vitepress-theme
     image:
       path: /assets/images/screenshots/home-light.png
       alt: Jekyll VitePress Theme documentation homepage
