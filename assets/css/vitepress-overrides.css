@@ -1995,6 +1995,20 @@ html.dark .only-light {
   }
 }
 
+/* The install/download hero has the same space above and below it:
+   64px on desktop, 40px on phones. */
+.VPHome .VPHero.has-cta {
+  padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 40px);
+  padding-bottom: 40px;
+}
+
+@media (min-width: 640px) {
+  .VPHome .VPHero.has-cta {
+    padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 64px);
+    padding-bottom: 64px;
+  }
+}
+
 /* A logo in the install/download hero, or one given a size, is an icon
    above the name: --vp-hero-logo-size tall (88px unless hero.logo.size
    says otherwise), its own width, in light and dark alike. */
