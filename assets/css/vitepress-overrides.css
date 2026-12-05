@@ -1156,8 +1156,8 @@ body.vp-search-open {
   height: 18px;
 }
 
-/* The hero's Sponsor button: a quiet secondary button whose heart takes
-   the sponsor pink on hover, as GitHub's own does. */
+/* Sponsor buttons show an outline heart that fills with the brand colour
+   on hover. */
 .VPButton.VPHeroSponsor {
   gap: 8px;
 }
@@ -1165,12 +1165,22 @@ body.vp-search-open {
 .VPButton.VPHeroSponsor .VPMetricButtonIcon {
   width: 16px;
   height: 16px;
-  color: var(--vp-c-text-2);
-  transition: color 0.25s;
 }
 
-.VPButton.VPHeroSponsor:hover .VPMetricButtonIcon {
-  color: #db61a2;
+.VPSponsorHeartFill {
+  opacity: 0;
+  fill: var(--vp-c-brand-1);
+  transition: opacity 0.25s;
+}
+
+a:hover > * > .VPSponsorHeart .VPSponsorHeartFill,
+a:focus-visible > * > .VPSponsorHeart .VPSponsorHeartFill {
+  opacity: 1;
+}
+
+a:hover > * > .VPSponsorHeart .VPSponsorHeartOutline,
+a:focus-visible > * > .VPSponsorHeart .VPSponsorHeartOutline {
+  fill: var(--vp-c-brand-1);
 }
 
 .vp-doc p:has(> .VPMetricButton) {
