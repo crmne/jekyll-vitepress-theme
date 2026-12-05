@@ -1439,8 +1439,8 @@
       });
   });
 
-  // The hero's Download button follows the visitor's system. Phones and
-  // unknown systems keep the plain link to the download page.
+  // The hero's install tabs start on the visitor's system; phones and
+  // unknown systems keep the first tab.
   function visitorPlatform() {
     var platform = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
     var agent = (navigator.userAgent || '').toLowerCase();
@@ -1459,47 +1459,19 @@
     return 'other';
   }
 
-  var downloadLabels = {
-    windows: ['Download for Windows', 'Windows installer (.msi)'],
-    macos: ['Download for Mac', 'Apple Silicon and Intel (.dmg)'],
-    linux: ['Install on Linux', 'run this in a terminal']
-  };
-
   function setupDownloadButtons(rootElement) {
     var os = visitorPlatform();
     (rootElement || document).querySelectorAll('[data-vp-download]').forEach(function (box) {
-      var link = box.querySelector('[data-vp-download-link]');
-      var note = box.querySelector('[data-vp-download-note]');
-      var version = box.getAttribute('data-version');
-      var target = box.getAttribute('data-' + os);
-      var hasLinuxCommand = box.getAttribute('data-linux-command') === 'true';
-      var label = downloadLabels[os];
-      if (!link || !label || (!target && !(os === 'linux' && hasLinuxCommand))) {
-        return;
+      var input = box.querySelector('.VPHeroDownloadTabInput[value="' + os + '"]');
+      if (input) {
+        input.checked = true;
       }
 
-      if (target) {
-        link.href = target;
-      }
-      link.textContent = label[0];
-      if (note) {
-        note.textContent = (version ? version + ' · ' : '') + label[1];
-      }
-      if (os === 'linux') {
-        var linuxLabel = box.querySelector('[data-vp-download-linux-label]');
-        if (linuxLabel) {
-          linuxLabel.hidden = true;
-        }
-      }
-
-      var windowsArm = box.getAttribute('data-windows-arm');
-      if (os === 'windows' && windowsArm && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      var arm = box.querySelector('[data-arm-href]');
+      if (arm && os === 'windows' && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
         navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (values) {
           if (values.architecture === 'arm') {
-            link.href = windowsArm;
-            if (note) {
-              note.textContent = (version ? version + ' · ' : '') + 'Windows on ARM installer (.msi)';
-            }
+            arm.href = arm.getAttribute('data-arm-href');
           }
         }).catch(function () {
           // Keep the x64 installer.

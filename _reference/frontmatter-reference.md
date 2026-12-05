@@ -71,7 +71,7 @@ hero:
 ```
 
 - `hero.install`: the command, `{ command:, label: }` to name its Copy button for screen readers, or a list of either for several steps, each with its own Copy button. Phones wrap a command only between words.
-- `hero.download`: for apps, a large Download button in its place. `text` and `link` are what phones and browsers without JavaScript get; `windows`, `windows_arm`, `macos` and `linux` are per-system addresses, and the button then reads "Download for Windows", "Download for Mac" or "Install on Linux". `version` and `note` fill the line under it, `linux_command` adds a Linux command with Copy, and `other: { text:, link: }` a link to other ways to install.
+- `hero.download`: for apps, in place of `install`: one install block with a tab for each system, the visitor's own selected. `linux_command` is the Linux tab's command, with Copy. `macos` and `windows` are download addresses for a "Download for Mac" or "Download for Windows" button (`windows_arm` is used on Windows on Arm), and `macos_command` and `windows_command` add a Homebrew or winget line with Copy. Only the systems you set get a tab.
 - `hero.note`: a short line under the call to action, in Markdown, such as what an install script does.
 - `hero.social`: the Star and Sponsor row shows under `install` or `download` when either button is configured; `false` hides it, `true` shows it without them. Star and Sponsor entries in `hero.actions` are left out then, so neither appears twice.
 - `hero.align`: a hero with `install` or `download` and no image is centred; `left` keeps it left-aligned, and `center` centres any hero.

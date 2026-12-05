@@ -2493,32 +2493,62 @@ html.dark .only-light {
   }
 }
 
-/* The hero's Download button, its note, and the Linux command under it. */
-.VPHeroDownloadBox {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: inherit;
-  gap: var(--vp-hero-space-1);
-  max-width: 100%;
+/* The hero's install tabs for apps: Linux, macOS, Windows. The box keeps
+   one width, so switching tabs doesn't resize it. */
+.VPHeroDownloadTabs {
+  width: min(520px, 100%);
 }
 
-.VPHero.is-centered .VPHeroDownloadBox {
-  align-items: center;
+.VPHeroDownloadTabList {
+  display: flex;
+  gap: 4px;
+  margin: -2px 0 2px -8px;
 }
 
-.VPHeroDownloadNote,
-.VPHeroDownloadLinuxLabel,
-.VPHeroDownloadOther {
-  margin: 0;
+.VPHeroDownloadTabInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.VPHeroDownloadTab {
+  padding: 4px 10px;
+  border-radius: 6px;
   color: var(--vp-c-text-2);
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 20px;
+  cursor: pointer;
+  transition: color 0.25s, background-color 0.25s;
 }
 
-.VPHeroDownloadNote {
-  margin-top: -8px;
+.VPHeroDownloadTab:hover {
+  color: var(--vp-c-text-1);
 }
 
-.VPHeroDownloadLinuxLabel[hidden] {
+.VPHeroDownloadTabInput:checked + .VPHeroDownloadTab {
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-1);
+}
+
+.VPHeroDownloadTabInput:focus-visible + .VPHeroDownloadTab {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 1px;
+}
+
+.VPHeroDownloadPanel {
   display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.VPHeroDownloadPanel .VPHeroInstallLine {
+  align-self: stretch;
+}
+
+.VPHeroDownloadTabs:has(.VPHeroDownloadTabInput[value="linux"]:checked) .VPHeroDownloadPanel[data-os="linux"],
+.VPHeroDownloadTabs:has(.VPHeroDownloadTabInput[value="macos"]:checked) .VPHeroDownloadPanel[data-os="macos"],
+.VPHeroDownloadTabs:has(.VPHeroDownloadTabInput[value="windows"]:checked) .VPHeroDownloadPanel[data-os="windows"] {
+  display: flex;
 }

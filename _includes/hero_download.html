@@ -1,35 +1,53 @@
 {%- comment -%}
-  The hero's Download button. Without JavaScript, or on a phone, it is a plain
-  link to download.link. Where scripts run it follows the visitor's system:
-  download.windows (and windows_arm), download.macos or download.linux, with
-  the text "Download for Windows" / "Download for Mac" / "Install on Linux".
-  download.linux_command adds a Linux command line under it with Copy.
+  An app's install block: tabs for Linux, macOS and Windows, one for each
+  system configured, with the visitor's own system selected and the others a
+  click away. Linux shows its command with Copy; macOS and Windows show a
+  download button and, if set, a Homebrew or winget line with Copy.
+
+  download.linux_command, download.macos (URL), download.macos_command,
+  download.windows (URL), download.windows_arm (URL), download.windows_command.
+  The tabs are radio buttons, so they work without JavaScript; the script
+  only picks the visitor's system.
 {%- endcomment -%}
 {%- assign dl = include.download -%}
-{%- assign dl_link = dl.link | default: dl.url -%}
-{%- assign dl_text = dl.text | default: 'Download' -%}
-{%- assign dl_version = dl.version -%}
-{%- capture dl_note -%}{% if dl_version %}{{ dl_version }}{% if dl.note %} · {% endif %}{% endif %}{{ dl.note }}{%- endcapture -%}
-<div class="VPHeroDownloadBox" data-vp-download data-version="{{ dl_version | escape }}"
-  {%- if dl.windows %} data-windows="{{ dl.windows | escape }}"{% endif %}
-  {%- if dl.windows_arm %} data-windows-arm="{{ dl.windows_arm | escape }}"{% endif %}
-  {%- if dl.macos %} data-macos="{{ dl.macos | escape }}"{% endif %}
-  {%- if dl.linux %} data-linux="{{ dl.linux | escape }}"{% endif %}
-  {%- if dl.linux_command %} data-linux-command="true"{% endif %}>
-  <a class="VPButton big brand VPHeroDownload" {% include link_attrs.html href=dl_link target=dl.target rel=dl.rel %} data-vp-download-link>{{ dl_text | escape }}</a>
-  {%- if dl_note != '' %}
-  <p class="VPHeroDownloadNote" data-vp-download-note>{{ dl_note | escape }}</p>
-  {%- endif %}
-  {%- if dl.linux_command %}
-  <p class="VPHeroDownloadLinuxLabel" data-vp-download-linux-label>{{ dl.linux_label | default: 'On Linux:' | escape }}</p>
-  <div class="VPHeroInstall">
+{%- assign dl_id = 'vp-dl-' | append: page.url | slugify -%}
+{%- assign dl_systems = '' | split: '' -%}
+{%- if dl.linux_command -%}{%- assign dl_systems = dl_systems | push: 'linux' -%}{%- endif -%}
+{%- if dl.macos or dl.macos_command -%}{%- assign dl_systems = dl_systems | push: 'macos' -%}{%- endif -%}
+{%- if dl.windows or dl.windows_command -%}{%- assign dl_systems = dl_systems | push: 'windows' -%}{%- endif -%}
+{%- if dl_systems.size > 0 -%}
+<div class="VPHeroInstall VPHeroDownloadTabs" data-vp-download>
+  <div class="VPHeroDownloadTabList" role="radiogroup" aria-label="Your system">
+    {%- for os in dl_systems %}
+    {%- case os -%}{%- when 'linux' -%}{%- assign os_name = 'Linux' -%}{%- when 'macos' -%}{%- assign os_name = 'macOS' -%}{%- else -%}{%- assign os_name = 'Windows' -%}{%- endcase %}
+    <input class="VPHeroDownloadTabInput" type="radio" name="{{ dl_id }}" id="{{ dl_id }}-{{ os }}" value="{{ os }}"{% if forloop.first %} checked{% endif %}>
+    <label class="VPHeroDownloadTab" for="{{ dl_id }}-{{ os }}">{{ os_name }}</label>
+    {%- endfor %}
+  </div>
+  {%- for os in dl_systems %}
+  <div class="VPHeroDownloadPanel" data-os="{{ os }}">
+    {%- if os == 'linux' %}
     <div class="VPHeroInstallLine">
       <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span>{% include hero_install_command.html command=dl.linux_command %}</code>
       <button type="button" class="VPHeroInstallCopy" data-vp-hero-copy aria-label="Copy the Linux install command">Copy</button>
     </div>
+    {%- else %}
+    {%- if os == 'macos' -%}
+      {%- assign os_url = dl.macos -%}{%- assign os_command = dl.macos_command -%}{%- assign os_text = 'Download for Mac' -%}
+    {%- else -%}
+      {%- assign os_url = dl.windows -%}{%- assign os_command = dl.windows_command -%}{%- assign os_text = 'Download for Windows' -%}
+    {%- endif -%}
+    {%- if os_url %}
+    <a class="VPButton medium brand VPHeroDownloadButton" href="{{ os_url | escape }}"{% if os == 'windows' and dl.windows_arm %} data-arm-href="{{ dl.windows_arm | escape }}"{% endif %}>{{ os_text }}</a>
+    {%- endif %}
+    {%- if os_command %}
+    <div class="VPHeroInstallLine">
+      <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span>{% include hero_install_command.html command=os_command %}</code>
+      <button type="button" class="VPHeroInstallCopy" data-vp-hero-copy aria-label="Copy the {% if os == 'macos' %}macOS{% else %}Windows{% endif %} install command">Copy</button>
+    </div>
+    {%- endif %}
+    {%- endif %}
   </div>
-  {%- endif %}
-  {%- if dl.other %}
-  <p class="VPHeroDownloadOther"><a {% include link_attrs.html href=dl.other.link %}>{{ dl.other.text | default: 'Other ways to install' | escape }}</a></p>
-  {%- endif %}
+  {%- endfor %}
 </div>
+{%- endif -%}

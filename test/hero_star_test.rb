@@ -90,20 +90,20 @@ class HeroStarTest < Minitest::Test
     end
   end
 
-  def test_download_hero_carries_each_system_and_the_linux_line
+  def test_download_hero_has_a_tab_for_each_system
     build do |pages|
       page = pages.fetch('download')
       assert_includes page, 'class="VPHero has-cta"'
-      assert_includes page, 'data-windows="https://example.test/app-x64.msi"'
-      assert_includes page, 'data-windows-arm="https://example.test/app-arm64.msi"'
-      assert_includes page, 'data-macos="https://example.test/app.dmg"'
-      assert_includes page, 'data-linux-command="true"'
-      assert_match(%r{href="/download/"[^>]*data-vp-download-link>Download App</a>}, page)
-      assert_includes page, 'v1.2.3 · for Linux, Mac and Windows'
+      assert_equal %w[linux macos windows],
+                   page.scan(/class="VPHeroDownloadTabInput" type="radio" name="[^"]+" id="[^"]+" value="(\w+)"/).flatten
+      assert_match(/value="linux" checked>/, page)
+      assert_includes page, 'href="https://example.test/app.dmg">Download for Mac</a>'
+      assert_includes page, 'data-arm-href="https://example.test/app-arm64.msi">Download for Windows</a>'
+      assert_includes page, '<span class="VPHeroInstallSegment">winget</span>'
       assert_includes page, '<span class="VPHeroInstallSegment">https:/</span><wbr><span class="VPHeroInstallSegment">/</span><wbr>' \
                             '<span class="VPHeroInstallSegment">example.test/</span><wbr><span class="VPHeroInstallSegment">install</span>'
       assert_includes page, '<p class="VPHeroNote">'
-      assert_includes page, 'Other ways to install'
+      refute_includes page, 'VPHeroDownloadNote'
     end
   end
 
