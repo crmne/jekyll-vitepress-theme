@@ -150,16 +150,16 @@
             </div>
           {% endif %}
 
-          {% if home_hero.note %}
-            <p class="VPHeroNote">{{ home_hero.note | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
-          {% endif %}
-
           {% if hero_social_wanted %}
             {% capture hero_social_buttons %}{% if hero_star_available %}{% include github_star_button.html %}{% endif %}{% include github_sponsor_button.html %}{% endcapture %}
             {% assign hero_social_buttons = hero_social_buttons | strip %}
             {% if hero_social_buttons != '' %}
               <div class="VPHeroSocial">{{ hero_social_buttons }}</div>
             {% endif %}
+          {% endif %}
+
+          {% if home_hero.note %}
+            <p class="VPHeroNote">{{ home_hero.note | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
           {% endif %}
         </div>
 

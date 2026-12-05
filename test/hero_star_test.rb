@@ -105,6 +105,7 @@ class HeroStarTest < Minitest::Test
                             '<span class="VPHeroInstallSegment">example.test/</span><wbr><span class="VPHeroInstallSegment">install</span>'
       assert_includes page, '<p class="VPHeroNote">'
       refute_includes page, 'VPHeroDownloadNote'
+      assert_operator page.index('class="VPHeroSocial"'), :<, page.index('class="VPHeroNote"')
     end
   end
 
