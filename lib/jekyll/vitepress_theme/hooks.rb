@@ -403,13 +403,26 @@ module Jekyll
         Jekyll.logger.warn('jekyll-vitepress-theme', "Version label resolution failed: #{e.message}")
       end
 
-      # The site's own version, without a leading "v", for templates such as
-      # hero.download's {version}: jekyll_vitepress.version, else the
-      # version menu's current label.
+      # The released version, without a leading "v", for templates such as
+      # hero.download's {version}: in a `jekyll-vitepress build`, the release
+      # the build stands for (the newest one for Next); otherwise
+      # jekyll_vitepress.version, else the version menu's current label. A
+      # label that is not a version, such as "next" or "stable", is never
+      # used, since release addresses would 404.
       def expose(site)
         versions = site.data['versions']
         current = versions['current'] || versions[:current] if versions.is_a?(Hash)
-        site.config[SITE_VERSION_KEY] = site_version(site) || (current && normalize(current))
+        found = [build_release(site), site_version(site), current].find { |value| version_like?(value) }
+        site.config[SITE_VERSION_KEY] = found && normalize(found)
+      end
+
+      def build_release(site)
+        build = site.config['vitepress_version']
+        build['release'] if build.is_a?(Hash)
+      end
+
+      def version_like?(value)
+        value.to_s.strip.match?(/\Av?\d+(\.\d+)*/)
       end
 
       def label(site)

@@ -32,6 +32,7 @@ class VersionedBuildTest < Minitest::Test
     )
     write('_includes/jekyll_vitepress/layout_end.html', '<!-- shared footer -->')
     write('old.md', "---\ntitle: Old Page\npermalink: /old/\n---\n\nOnly in 1.x.\n")
+    write('release.md', "---\ntitle: Release\npermalink: /release/\n---\n\nrelease={{ site.jekyll_vitepress_site_version }}.\n")
     release('v1.0.0')
     write('index.md', home('Release 1.1'))
     release('v1.1.0')
@@ -58,6 +59,12 @@ class VersionedBuildTest < Minitest::Test
     assert_includes older, '<title>Downstream Docs v1</title>'
     assert_includes older, '<!-- shared footer -->', 'overlay files reach release builds'
     assert_includes older, 'href="/manual/next/"'
+
+    # hero.download's {version}: the build's release, the newest one for Next.
+    releases = ['', 'next', 'v1'].map do |dir|
+      File.read(File.join(site, dir, 'release', 'index.html'))[/release=([^.<]*(?:\.\d+)*)\./, 1]
+    end
+    assert_equal %w[2.0.0 2.0.0 1.1.0], releases
 
     assert_includes File.read(File.join(site, 'v1', 'old', 'index.html')), 'Only in 1.x.'
     assert_includes File.read(File.join(site, 'old', 'index.html')), 'window.location.replace("/manual/v1/old/"'

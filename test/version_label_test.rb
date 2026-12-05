@@ -21,6 +21,31 @@ class VersionLabelTest < Minitest::Test
     refute VersionLabel.auto_value?('')
   end
 
+  # A Next build's {version} names the newest release, never "next".
+  def test_next_build_exposes_the_newest_release
+    subject = site(config: { 'vitepress_version' => { 'id' => 'next', 'kind' => 'next', 'release' => '0.21.3' } },
+                   current: 'next')
+    VersionLabel.apply(subject)
+
+    assert_equal '0.21.3', subject.config['jekyll_vitepress_site_version']
+  end
+
+  def test_a_label_that_is_not_a_version_is_never_exposed
+    %w[next stable main].each do |label|
+      subject = site(current: label)
+      VersionLabel.apply(subject)
+
+      assert_nil subject.config['jekyll_vitepress_site_version'], label
+    end
+  end
+
+  def test_a_plain_build_exposes_the_menu_version
+    subject = site(current: 'v1.2.3')
+    VersionLabel.apply(subject)
+
+    assert_equal '1.2.3', subject.config['jekyll_vitepress_site_version']
+  end
+
   def test_auto_uses_the_configured_literal_version
     subject = site(config: { 'jekyll_vitepress' => { 'version' => { 'value' => '2.0.0' } } })
     VersionLabel.apply(subject)

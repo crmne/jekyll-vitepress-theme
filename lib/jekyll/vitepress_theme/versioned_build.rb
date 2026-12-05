@@ -221,12 +221,19 @@ module Jekyll
         stable = versions.first
         {
           'id' => version.id, 'kind' => version.kind, 'title' => version.title, 'label' => version.label,
+          'release' => release_number(version.tag || stable.tag),
           'ref' => version.tag || 'HEAD', 'branch' => branch_name, 'path' => version.path,
           'root_baseurl' => baseurl,
           'stable' => { 'title' => stable.title, 'url' => version_url(stable) },
           'items' => versions.map { |item| { 'id' => item.id, 'title' => item.title, 'url' => version_url(item) } } +
             external_items
         }
+      end
+
+      # The release a build stands for, such as "1.15.0" for the tag
+      # "v1.15.0": its own tag, or the stable one for Next.
+      def release_number(tag)
+        tag.to_s[/\d+\.\d+\.\d+\z/]
       end
 
       # Links such as a changelog, kept from the project's _data/versions.yml
