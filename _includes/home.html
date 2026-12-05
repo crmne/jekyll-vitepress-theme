@@ -128,9 +128,8 @@
                       {% assign hero_install_label = nil %}
                     {% endif %}
                     {% assign hero_install_label = hero_install_label | default: 'Copy the command' %}
-                    {% assign hero_install_words = hero_install_command | strip | split: ' ' %}
                     <div class="VPHeroInstallLine">
-                      <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span><span data-vp-hero-copy-text>{% for word in hero_install_words %}<span class="VPHeroInstallWord">{{ word | escape }}</span>{% unless forloop.last %}&#32;{% endunless %}{% endfor %}</span></code>
+                      <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span>{% include hero_install_command.html command=hero_install_command %}</code>
                       <button type="button" class="VPHeroInstallCopy" data-vp-hero-copy aria-label="{{ hero_install_label | escape }}">Copy</button>
                     </div>
                   {% endfor %}
@@ -139,6 +138,10 @@
                 {% include hero_download.html download=hero_download %}
               {% endif %}
             </div>
+          {% endif %}
+
+          {% if home_hero.note %}
+            <p class="VPHeroNote">{{ home_hero.note | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
           {% endif %}
 
           {% if hero_social_wanted %}

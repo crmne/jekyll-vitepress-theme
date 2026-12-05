@@ -5,6 +5,7 @@ permalink: /download-hero/
 hero:
   name: App
   align: left
+  note: The script adds the `example.test` package repository.
   download:
     text: Download App
     link: /download/

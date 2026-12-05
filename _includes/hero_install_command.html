@@ -1,0 +1,23 @@
+{%- comment -%}
+  One install command for the hero: words stay whole and wrap only at
+  spaces; a word wider than the box (a URL) can also break after a "/".
+  The text copies exactly as written.
+{%- endcomment -%}
+{%- assign hic_words = include.command | strip | split: ' ' -%}
+<span data-vp-hero-copy-text>
+{%- for hic_word in hic_words -%}
+  <span class="VPHeroInstallWord">
+  {%- assign hic_parts = hic_word | split: '/' -%}
+  {%- assign hic_last = hic_parts.size | minus: 1 -%}
+  {%- if hic_word contains '/' -%}
+    {%- for hic_part in hic_parts -%}
+      <span class="VPHeroInstallSegment">{{ hic_part | escape }}{% if forloop.index0 < hic_last %}/{% endif %}</span>{% if forloop.index0 < hic_last %}<wbr>{% endif %}
+    {%- endfor -%}
+    {%- assign hic_tail = hic_word | slice: -1 -%}
+    {%- if hic_tail == '/' and hic_parts.size > 0 %}<span class="VPHeroInstallSegment">/</span>{% endif -%}
+  {%- else -%}
+    <span class="VPHeroInstallSegment">{{ hic_word | escape }}</span>
+  {%- endif -%}
+  </span>{% unless forloop.last %}&#32;{% endunless %}
+{%- endfor -%}
+</span>

@@ -23,9 +23,8 @@
   {%- if dl.linux_command %}
   <p class="VPHeroDownloadLinuxLabel" data-vp-download-linux-label>{{ dl.linux_label | default: 'On Linux:' | escape }}</p>
   <div class="VPHeroInstall">
-    {%- assign dl_words = dl.linux_command | strip | split: ' ' %}
     <div class="VPHeroInstallLine">
-      <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span><span data-vp-hero-copy-text>{% for word in dl_words %}<span class="VPHeroInstallWord">{{ word | escape }}</span>{% unless forloop.last %}&#32;{% endunless %}{% endfor %}</span></code>
+      <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span>{% include hero_install_command.html command=dl.linux_command %}</code>
       <button type="button" class="VPHeroInstallCopy" data-vp-hero-copy aria-label="Copy the Linux install command">Copy</button>
     </div>
   </div>

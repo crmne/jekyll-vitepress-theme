@@ -61,7 +61,9 @@ class HeroStarTest < Minitest::Test
   def test_install_hero_has_the_command_then_a_quiet_star_and_sponsor_row
     build({}, 'github_sponsor' => { 'user' => 'someone' }) do |pages|
       install = pages.fetch('install')
-      words = %w[bundle add project].map { |word| %(<span class="VPHeroInstallWord">#{word}</span>) }
+      words = %w[bundle add project].map do |word|
+        %(<span class="VPHeroInstallWord"><span class="VPHeroInstallSegment">#{word}</span></span>)
+      end
       assert_includes install, "<span data-vp-hero-copy-text>#{words.join('&#32;')}</span>"
       assert_includes install, 'class="VPHero is-centered has-cta"'
       assert_includes install, 'data-vp-hero-copy'
@@ -79,7 +81,7 @@ class HeroStarTest < Minitest::Test
       page = pages.fetch('install_lines')
       assert_equal 2, page.scan('<div class="VPHeroInstallLine">').length
       assert_includes page, 'aria-label="Copy the init command"'
-      assert_includes page, '<span class="VPHeroInstallWord">--group</span>'
+      assert_includes page, '<span class="VPHeroInstallSegment">--group</span>'
       assert_includes page, 'Read the guide'
       refute_includes page, 'VPHeroStar'
       refute_includes page, 'VPHeroSponsor'
@@ -98,7 +100,9 @@ class HeroStarTest < Minitest::Test
       assert_includes page, 'data-linux-command="true"'
       assert_match(%r{href="/download/"[^>]*data-vp-download-link>Download App</a>}, page)
       assert_includes page, 'v1.2.3 · for Linux, Mac and Windows'
-      assert_includes page, '<span class="VPHeroInstallWord">https://example.test/install</span>'
+      assert_includes page, '<span class="VPHeroInstallSegment">https:/</span><wbr><span class="VPHeroInstallSegment">/</span><wbr>' \
+                            '<span class="VPHeroInstallSegment">example.test/</span><wbr><span class="VPHeroInstallSegment">install</span>'
+      assert_includes page, '<p class="VPHeroNote">'
       assert_includes page, 'Other ways to install'
     end
   end

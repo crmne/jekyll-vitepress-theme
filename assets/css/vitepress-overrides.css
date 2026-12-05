@@ -2394,8 +2394,33 @@ html.dark .only-light {
   scrollbar-width: none;
 }
 
-.VPHeroInstallWord {
+.VPHeroInstallSegment {
   white-space: nowrap;
+}
+
+/* hero.note: a line under the call to action, such as what an install
+   script does, inside the hero's spacing. */
+.VPHeroNote {
+  max-width: 640px;
+  margin: var(--vp-hero-space-1) 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.VPHero.is-centered .VPHeroNote {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.VPHeroNote a {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.VPHeroNote code {
+  font-size: 13px;
 }
 
 .VPHeroInstallPrompt {
