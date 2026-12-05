@@ -2503,7 +2503,7 @@ html.dark .only-light {
 /* The hero's install tabs for apps: Linux, macOS, Windows. The box keeps
    one width, so switching tabs doesn't resize it. */
 .VPHeroDownloadTabs {
-  width: min(520px, 100%);
+  width: min(640px, 100%);
 }
 
 .VPHeroDownloadTabList {
