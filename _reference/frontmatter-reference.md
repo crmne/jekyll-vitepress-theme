@@ -58,6 +58,18 @@ An action with `star: true` is the GitHub Star button from `jekyll_vitepress.git
 
 If the star button is disabled or has no repository, a `star: true` action with a `link` shows as an ordinary button, and one without a `link` is left out.
 
+An action with `sponsor: true` is a quiet Sponsor button with a heart, linking to `jekyll_vitepress.github_sponsor` or, without one, to the `github:` account in `.github/FUNDING.yml`. Put it after the star; `text` and `link` override its label and address:
+
+```yaml
+hero:
+  actions:
+    - theme: brand
+      text: Get started
+      link: /getting-started/
+    - star: true
+    - sponsor: true
+```
+
 Feature cards can optionally include `link` and `link_text` to make them clickable.
 
 ## Optional page keys

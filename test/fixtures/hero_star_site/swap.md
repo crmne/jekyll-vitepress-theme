@@ -10,6 +10,7 @@ hero:
       text: Get started
       link: /
     - star: true
+    - sponsor: true
     - theme: alt
       text: After the star
       link: /

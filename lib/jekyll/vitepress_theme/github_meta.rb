@@ -3,14 +3,17 @@
 require 'json'
 require 'net/http'
 require 'uri'
+require 'yaml'
 
 module Jekyll
   module VitepressTheme
     # Facts about the site's GitHub project the templates need at build time:
     # the star count, so a star button never waits on the browser's call to
-    # GitHub (which is rate-limited to 60 an hour per address).
+    # GitHub (which is rate-limited to 60 an hour per address), and the
+    # GitHub Sponsors account from .github/FUNDING.yml.
     module GitHubMeta
       STAR_COUNT_KEY = 'jekyll_vitepress_github_star_count'
+      FUNDING_USER_KEY = 'jekyll_vitepress_funding_github'
       OFFLINE_ENV = 'JEKYLL_VITEPRESS_OFFLINE'
       TIMEOUT_SECONDS = 3
 
@@ -25,6 +28,7 @@ module Jekyll
 
           count = star_count_for(theme['github_star'])
           site.config[STAR_COUNT_KEY] = count ? formatted_counts(count) : nil
+          site.config[FUNDING_USER_KEY] = funding_github_user(site.source)
         end
 
         def star_count_for(config)
@@ -51,7 +55,33 @@ module Jekyll
           { 'value' => count, 'exact' => exact(count), 'compact' => compact(count) }
         end
 
+        # The first GitHub Sponsors account in .github/FUNDING.yml, looked for
+        # in the site folder and each folder above it up to the repository root.
+        def funding_github_user(source)
+          dir = File.expand_path(source.to_s)
+          loop do
+            path = File.join(dir, '.github', 'FUNDING.yml')
+            return github_entry(path) if File.file?(path)
+            break if File.exist?(File.join(dir, '.git'))
+
+            parent = File.dirname(dir)
+            break if parent == dir
+
+            dir = parent
+          end
+          nil
+        end
+
         private
+
+        def github_entry(path)
+          data = YAML.safe_load_file(path)
+          value = data.is_a?(Hash) ? Array(data['github']).first : nil
+          user = value.to_s.strip
+          user.empty? ? nil : user
+        rescue Psych::Exception, SystemCallError
+          nil
+        end
 
         def offline?
           value = ENV.fetch(OFFLINE_ENV, '').strip.downcase

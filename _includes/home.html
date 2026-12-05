@@ -45,6 +45,14 @@
                   <div class="action">
                     {% include github_star_button.html variant='hero' %}
                   </div>
+                {% elsif action.sponsor == true %}
+                  {% capture hero_sponsor_button %}{% include github_sponsor_button.html variant='hero' url=action.link text=action.text %}{% endcapture %}
+                  {% assign hero_sponsor_button = hero_sponsor_button | strip %}
+                  {% if hero_sponsor_button != '' %}
+                    <div class="action">
+                      {{ hero_sponsor_button }}
+                    </div>
+                  {% endif %}
                 {% elsif action.star != true or action.link %}
                   <div class="action">
                     <a class="VPButton medium {{ action.theme | default: 'brand' }}" {% include link_attrs.html href=action.link target=action.target rel=action.rel %}>

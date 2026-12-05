@@ -1156,6 +1156,23 @@ body.vp-search-open {
   height: 18px;
 }
 
+/* The hero's Sponsor button: a quiet secondary button whose heart takes
+   the sponsor pink on hover, as GitHub's own does. */
+.VPButton.VPHeroSponsor {
+  gap: 8px;
+}
+
+.VPButton.VPHeroSponsor .VPMetricButtonIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--vp-c-text-2);
+  transition: color 0.25s;
+}
+
+.VPButton.VPHeroSponsor:hover .VPMetricButtonIcon {
+  color: #db61a2;
+}
+
 .vp-doc p:has(> .VPMetricButton) {
   display: inline-block;
   margin: 8px 8px 8px 0;

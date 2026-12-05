@@ -215,6 +215,7 @@ jekyll_vitepress:
 - `github_sponsor.enabled`
 - `github_sponsor.user` (GitHub Sponsors account name)
 - `github_sponsor.url` (optional custom sponsorship URL)
+- Without `github_sponsor.user` or `url`, Sponsor buttons link to the first `github:` account in `.github/FUNDING.yml`, found in the site folder or a folder above it in the repository. The navbar button still needs `github_sponsor` set; `github_sponsor: false` turns the fallback off.
 - `github_sponsor.text`
 - `github_sponsor.label`
 - `gem_downloads.enabled`

@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'fileutils'
 require 'tmpdir'
 require_relative 'test_helper'
 
@@ -44,6 +45,32 @@ class HeroStarTest < Minitest::Test
     end
   end
 
+  def test_sponsor_action_sits_after_the_star
+    build({}, 'github_sponsor' => { 'user' => 'someone' }) do |pages|
+      swap = pages.fetch('swap')
+      assert_includes swap, 'VPButton medium alt VPMetricButton VPMetricButtonSponsor VPHeroSponsor'
+      assert_includes swap, 'href="https://github.com/sponsors/someone"'
+      assert_operator swap.index(HERO_STAR), :<, swap.index('VPHeroSponsor')
+    end
+  end
+
+  def test_sponsor_action_is_dropped_when_sponsoring_is_off
+    build({}, 'github_sponsor' => false) do |pages|
+      refute_includes pages.fetch('swap'), 'VPHeroSponsor'
+    end
+  end
+
+  def test_funding_file_names_the_sponsor_account
+    Dir.mktmpdir('jekyll-vitepress-funding') do |root|
+      Dir.mkdir(File.join(root, '.git'))
+      FileUtils.mkdir_p(File.join(root, '.github'))
+      FileUtils.mkdir_p(File.join(root, 'docs'))
+      File.write(File.join(root, '.github', 'FUNDING.yml'), "github: [first, second]\npatreon: other\n")
+
+      assert_equal 'first', Jekyll::VitepressTheme::GitHubMeta.funding_github_user(File.join(root, 'docs'))
+    end
+  end
+
   def test_star_action_hides_the_count_when_show_count_is_false
     build('show_count' => false) do |pages|
       swap = pages.fetch('swap')
@@ -56,7 +83,8 @@ class HeroStarTest < Minitest::Test
   def test_star_action_falls_back_to_its_link_when_the_star_is_disabled
     build('enabled' => false) do |pages|
       refute_includes pages.fetch('swap'), HERO_STAR
-      assert_equal 2, pages.fetch('swap').scan('<div class="action">').length
+      # Get started, After the star and the Sponsor button.
+      assert_equal 3, pages.fetch('swap').scan('<div class="action">').length
       assert_includes pages.fetch('fallback'), 'href="https://github.com/you/project"'
       refute_includes pages.fetch('fallback'), HERO_STAR
     end
@@ -64,7 +92,7 @@ class HeroStarTest < Minitest::Test
 
   private
 
-  def build(star = {})
+  def build(star = {}, theme = {})
     Dir.mktmpdir('jekyll-vitepress-hero-star') do |destination|
       base = Jekyll.configuration('config' => File.join(FIXTURE, '_config.yml'), 'quiet' => true)
       github_star = base['jekyll_vitepress']['github_star'].merge(star)
@@ -74,7 +102,7 @@ class HeroStarTest < Minitest::Test
         'destination' => destination,
         'quiet' => true,
         'disable_disk_cache' => true,
-        'jekyll_vitepress' => base['jekyll_vitepress'].merge('github_star' => github_star)
+        'jekyll_vitepress' => base['jekyll_vitepress'].merge('github_star' => github_star).merge(theme)
       )
       Jekyll::Site.new(config).process
       yield({
