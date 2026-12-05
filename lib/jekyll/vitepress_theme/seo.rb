@@ -352,6 +352,11 @@ module Jekyll
           webpage['breadcrumb'] = { '@id' => "#{metadata['canonical_url']}#breadcrumb" }
           graph << breadcrumbs
         end
+        software = software_graph_node(item, metadata, config, root_url)
+        if software
+          webpage['about'] = { '@id' => software['@id'] }
+          graph << software
+        end
         graph << webpage
 
         if article_type
@@ -608,6 +613,48 @@ module Jekyll
       def twitter_handle(value)
         handle = clean_text(value)
         handle ? "@#{handle.delete_prefix('@')}" : nil
+      end
+
+      SOFTWARE_FIELDS = {
+        'repository' => 'codeRepository', 'language' => 'programmingLanguage',
+        'runtime' => 'runtimePlatform', 'license' => 'license', 'version' => 'softwareVersion',
+        'keywords' => 'keywords', 'category' => 'applicationCategory', 'operating_system' => 'operatingSystem'
+      }.freeze
+
+      # A SoftwareSourceCode (or SoftwareApplication) node for what the docs
+      # are about, from `jekyll_vitepress.seo.software`. It goes on the home
+      # page; a page's own `seo.software` adds or changes it there, and
+      # `seo.software: false` leaves it out.
+      def software_graph_node(item, metadata, config, root_url)
+        page_value = page_config(item)['software']
+        return nil if page_value == false
+
+        site_value = config.is_a?(Hash) ? config['software'] : nil
+        return nil unless site_value.is_a?(Hash) || page_value.is_a?(Hash)
+        return nil unless page_value.is_a?(Hash) || item.url == '/'
+
+        software = hash_value(site_value).merge(hash_value(page_value))
+        return nil if software['enabled'] == false
+
+        software_node(item.site, software, metadata, root_url)
+      end
+
+      def software_node(site, software, metadata, root_url)
+        node = {
+          '@type' => software['type'] || 'SoftwareSourceCode',
+          '@id' => "#{root_url}#software",
+          'name' => clean_text(software['name']) || site_title(site),
+          'description' => clean_text(software['description']) || metadata['description'],
+          'url' => absolute_url(site, software['url']) || root_url
+        }
+        SOFTWARE_FIELDS.each do |key, property|
+          value = software[key]
+          value = value.join(', ') if value.is_a?(Array) && key == 'keywords'
+          node[property] = value unless value.nil? || value.to_s.strip.empty?
+        end
+        node['author'] = person_reference(metadata['author']) if metadata['author']
+        node['sameAs'] = Array(software['same_as']) if software['same_as']
+        node.compact
       end
 
       def hash_value(value)

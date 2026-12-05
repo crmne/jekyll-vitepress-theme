@@ -112,6 +112,7 @@ Core SEO is enabled by default. The theme generates page metadata, Open Graph an
 - `seo.page_type` (defaults to `WebPage`; article-style documentation may use `Article`)
 - `seo.publisher.type` (`Organization` or `Person`), `name`, `url`, `logo`, `same_as`
 - `seo.schema.enabled` (defaults to `true`)
+- `seo.software` (optional): adds a `SoftwareSourceCode` node about your project to the home page's JSON-LD. Keys: `name` (defaults to the site title), `description` (defaults to the page description), `repository`, `language`, `runtime`, `license`, `version`, `keywords` (a list or a string), `same_as`, and `type` (`SoftwareApplication` with `category` and `operating_system` for apps). A page's own `seo.software` adds or changes it there; `seo.software: false` leaves it out.
 - `seo.sitemap` and `seo.robots_txt` (both default to `true`)
 - `seo.robots_txt_rules` (optional extra literal rules)
 - `seo.index_versions` (defaults to `false`; `true` lets search engines index `/next/` and older versions built by `jekyll-vitepress build`, which are otherwise `noindex` and left out of the sitemaps)

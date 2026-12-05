@@ -219,4 +219,44 @@ class SeoTest < Minitest::Test
     assert_equal 'Install', metadata['share_title']
     assert_equal 'Search description.', metadata['share_description']
   end
+
+  def test_software_node_on_the_home_page
+    software_site = build_site('jekyll_vitepress' => { 'seo' => { 'software' => {
+                                 'repository' => 'https://github.com/example/project',
+                                 'language' => 'Ruby', 'license' => 'https://opensource.org/licenses/MIT',
+                                 'keywords' => %w[docs jekyll]
+                               } } })
+    home = item(site: software_site, url: '/', data: { 'description' => 'Home description.' })
+
+    graph = JSON.parse(SEO.metadata_for(home)['json_ld']).fetch('@graph')
+    software = graph.find { |node| node['@type'] == 'SoftwareSourceCode' }
+    webpage = graph.find { |node| node['@type'] == 'WebPage' }
+
+    assert_equal 'Example Docs', software['name']
+    assert_equal 'https://example.com/docs/#software', software['@id']
+    assert_equal 'https://github.com/example/project', software['codeRepository']
+    assert_equal 'Ruby', software['programmingLanguage']
+    assert_equal 'docs, jekyll', software['keywords']
+    assert_equal 'Home description.', software['description']
+    assert_equal({ '@id' => software['@id'] }, webpage['about'])
+  end
+
+  def test_software_node_only_on_the_home_page_unless_a_page_asks
+    software_site = build_site('jekyll_vitepress' => { 'seo' => { 'software' => { 'language' => 'Ruby' } } })
+    guide = item(site: software_site)
+    asked = item(site: software_site, data: { 'seo' => { 'software' => { 'name' => 'Plugin', 'type' => 'SoftwareApplication' } } })
+    off = item(site: software_site, url: '/', data: { 'seo' => { 'software' => false } })
+
+    types = ->(page) { JSON.parse(SEO.metadata_for(page)['json_ld']).fetch('@graph').map { |node| node['@type'] } }
+
+    refute_includes types.call(guide), 'SoftwareSourceCode'
+    assert_includes types.call(asked), 'SoftwareApplication'
+    refute_includes types.call(off), 'SoftwareSourceCode'
+  end
+
+  def test_no_software_node_without_config
+    graph = JSON.parse(SEO.metadata_for(item(url: '/'))['json_ld']).fetch('@graph')
+
+    refute(graph.any? { |node| node['@type'].to_s.start_with?('Software') })
+  end
 end
