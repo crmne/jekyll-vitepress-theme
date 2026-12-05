@@ -108,7 +108,7 @@ Core SEO is enabled by default. The theme generates page metadata, Open Graph an
 - `seo.title_separator` (defaults to ` | `)
 - `seo.title_template` (optional; supports `:page` and `:site`)
 - `seo.robots` (default indexable-page directive)
-- `seo.image.path`, `alt`, `width`, `height` (default social and structured-data image)
+- `seo.image.path`, `alt`, `width`, `height` (default social and structured-data image; use a 1200 x 630 PNG or JPEG. Link previews don't show SVG, so an SVG image is skipped with a build warning and the next one is used: the page's image, then `seo.image`, then `logo`, then `seo.publisher.logo`)
 - `seo.page_type` (defaults to `WebPage`; article-style documentation may use `Article`)
 - `seo.publisher.type` (`Organization` or `Person`), `name`, `url`, `logo`, `same_as`
 - `seo.schema.enabled` (defaults to `true`)

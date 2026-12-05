@@ -186,22 +186,60 @@ module Jekyll
         clean_text(config['robots']) || DEFAULT_ROBOTS
       end
 
+      # Link previews on X, LinkedIn, Slack and Discord show no SVG, so the
+      # first image that isn't one wins: the page's, the site's seo.image,
+      # site.logo, then the publisher logo. A skipped SVG is reported once.
       def image_for(item, page_config, config)
-        raw = page_config['image'] || item.data['image']
-        raw ||= config['image'] if config.is_a?(Hash)
-        raw ||= item.site.config['logo']
+        candidates = [page_config['image'] || item.data['image']]
+        candidates << config['image'] if config.is_a?(Hash)
+        candidates << item.site.config['logo']
+        candidates << config.dig('publisher', 'logo') if config.is_a?(Hash) && config['publisher'].is_a?(Hash)
+
+        candidates.each do |raw|
+          image = image_hash(raw)
+          next unless image
+
+          path = image['path'] || image['src'] || image['url']
+          if svg_path?(path)
+            warn_svg_image(path)
+            next
+          end
+
+          return image_metadata(item, image, path)
+        end
+        nil
+      end
+
+      def image_hash(raw)
         return nil if raw.nil? || raw == false
 
         image = raw.is_a?(Hash) ? raw : { 'path' => raw }
         path = image['path'] || image['src'] || image['url']
-        return nil if path.to_s.strip.empty?
+        path.to_s.strip.empty? ? nil : image
+      end
 
+      def image_metadata(item, image, path)
         {
           'url' => absolute_url(item.site, path),
           'alt' => clean_text(image['alt'] || item.data['image_alt'] || item.data['title'] || site_title(item.site)),
           'width' => positive_integer(image['width']),
           'height' => positive_integer(image['height'])
         }.compact
+      end
+
+      def svg_path?(path)
+        path.to_s.split(/[?#]/).first.to_s.downcase.end_with?('.svg')
+      end
+
+      def warn_svg_image(path)
+        @warned_svg_images ||= {}
+        return if @warned_svg_images[path]
+
+        @warned_svg_images[path] = true
+        Jekyll.logger.warn(
+          'jekyll-vitepress-theme',
+          "Skipping SVG social image #{path}: link previews don't show SVG. Set seo.image to a 1200x630 PNG."
+        )
       end
 
       def author_for(item, page_config)

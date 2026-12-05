@@ -259,4 +259,28 @@ class SeoTest < Minitest::Test
 
     refute(graph.any? { |node| node['@type'].to_s.start_with?('Software') })
   end
+
+  def test_svg_social_image_falls_back_to_a_raster_one
+    svg_site = build_site('logo' => '/logo.svg',
+                          'jekyll_vitepress' => { 'seo' => { 'image' => { 'path' => '/card.png', 'width' => 1200 } } })
+    page = item(site: svg_site, data: { 'image' => '/page-card.svg' })
+
+    image = SEO.metadata_for(page)['image']
+
+    assert_equal 'https://example.com/docs/card.png', image['url']
+    assert_equal 1200, image['width']
+  end
+
+  def test_svg_logo_alone_gives_no_social_image
+    page = item(site: build_site('logo' => '/assets/logo.SVG?v=2'))
+
+    assert_nil SEO.metadata_for(page)['image']
+  end
+
+  def test_publisher_logo_is_the_last_fallback
+    publisher_site = build_site('logo' => '/logo.svg',
+                                'jekyll_vitepress' => { 'seo' => { 'publisher' => { 'name' => 'Example', 'logo' => '/icon-512.png' } } })
+
+    assert_equal 'https://example.com/docs/icon-512.png', SEO.metadata_for(item(site: publisher_site))['image']['url']
+  end
 end
