@@ -22,7 +22,7 @@
 
 /* The theme centres the install hero. The meta line below it sits outside
    the hero, so the hero's bottom padding goes and the line takes step 1. */
-.VPHome .VPHero { padding-bottom: 0; }
+.VPHome .VPHero.has-cta { padding-bottom: 0; }
 @media (min-width: 481px) { .VPHome .VPHeroInstallCommand { font-size: 17px; } }
 
 .jvp .jvp-start {
