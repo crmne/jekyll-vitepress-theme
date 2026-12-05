@@ -70,4 +70,25 @@ class VersionLabelTest < Minitest::Test
 
     assert_equal 'next', subject.data['versions']['current']
   end
+
+  def test_without_current_the_sites_own_version_labels_the_menu
+    Dir.mktmpdir do |dir|
+      FileUtils.mkdir_p(File.join(dir, 'lib', 'my_gem'))
+      File.write(File.join(dir, 'lib', 'my_gem', 'version.rb'), "module MyGem\n  VERSION = '1.1.1'\nend\n")
+      subject = FakeSite.new({ 'jekyll_vitepress' => { 'version' => { 'file' => 'lib/my_gem/version.rb' } } },
+                             { 'versions' => { 'items' => [{ 'title' => 'Releases' }] } }, dir)
+
+      VersionLabel.apply(subject)
+
+      assert_equal 'v1.1.1', subject.data['versions']['current']
+    end
+  end
+
+  def test_without_current_or_a_site_version_nothing_is_set
+    subject = FakeSite.new({}, { 'versions' => { 'items' => [] } }, Dir.pwd)
+
+    VersionLabel.apply(subject)
+
+    refute subject.data['versions'].key?('current')
+  end
 end

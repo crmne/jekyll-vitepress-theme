@@ -399,6 +399,13 @@ module Jekyll
         return unless versions.is_a?(Hash)
 
         current_value = versions['current'] || versions[:current]
+        if current_value.nil?
+          # No current set: the site's own jekyll_vitepress.version labels
+          # the menu, as `current: auto` would.
+          own = site_version(site)
+          versions['current'] = "v#{own}" if own
+          return
+        end
         return unless auto_value?(current_value)
 
         versions['current'] = "v#{site_version(site) || Jekyll::VitePressTheme::VERSION}"
