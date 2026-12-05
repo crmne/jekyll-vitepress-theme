@@ -45,6 +45,19 @@ class HeroStarTest < Minitest::Test
     end
   end
 
+  def test_star_count_stored_in_data_is_the_fallback
+    site = Struct.new(:config, :data, :source).new(
+      { 'jekyll_vitepress' => { 'github_star' => { 'repository' => 'you/project' } } },
+      { 'github' => { 'stars' => 11_262, 'as_of' => '2026-12-05' } },
+      FIXTURE
+    )
+
+    Jekyll::VitepressTheme::GitHubMeta.apply(site)
+
+    assert_equal({ 'value' => 11_262, 'exact' => '11,262', 'compact' => '11.3k' },
+                 site.config['jekyll_vitepress_github_star_count'])
+  end
+
   def test_sponsor_action_sits_after_the_star
     build({}, 'github_sponsor' => { 'user' => 'someone' }) do |pages|
       swap = pages.fetch('swap')

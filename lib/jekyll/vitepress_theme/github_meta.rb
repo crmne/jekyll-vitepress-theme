@@ -7,6 +7,24 @@ require 'yaml'
 
 module Jekyll
   module VitepressTheme
+    # Counts written the way the browser script writes them.
+    module CountFormat
+      module_function
+
+      def exact(count)
+        count.to_s.reverse.scan(/\d{1,3}/).join(',').reverse
+      end
+
+      # 950, 4.5k, 263k, 1.2M: what the browser shows once it has the count.
+      def compact(count)
+        return count.to_s if count < 1000
+
+        value, unit = count >= 1_000_000 ? [count / 1_000_000.0, 'M'] : [count / 1000.0, 'k']
+        text = value >= 100 || (unit == 'M' && value >= 10) ? value.round.to_s : format('%.1f', value)
+        "#{text.sub(/\.0\z/, '')}#{unit}"
+      end
+    end
+
     # Facts about the site's GitHub project the templates need at build time:
     # the star count, so a star button never waits on the browser's call to
     # GitHub (which is rate-limited to 60 an hour per address), and the
@@ -26,7 +44,7 @@ module Jekyll
           theme = site.config['jekyll_vitepress']
           theme = {} unless theme.is_a?(Hash)
 
-          count = star_count_for(theme['github_star'])
+          count = star_count_for(theme['github_star']) || stored_star_count(site)
           site.config[STAR_COUNT_KEY] = count ? formatted_counts(count) : nil
           site.config[FUNDING_USER_KEY] = funding_github_user(site.source)
         end
@@ -47,12 +65,23 @@ module Jekyll
           !repository.to_s.strip.empty? && config['fetch_count'] != false && !offline?
         end
 
+        # A count kept in the site's _data/github.yml (`stars: 11262`), used
+        # when the build can't read GitHub: offline, or without a token and
+        # over the anonymous limit.
+        def stored_star_count(site)
+          config = site.config.dig('jekyll_vitepress', 'github_star')
+          return nil unless counting?(config)
+
+          data = site.data['github']
+          integer(data['stars']) if data.is_a?(Hash)
+        end
+
         def counting?(config)
           config.is_a?(Hash) && config['enabled'] != false && config['show_count'] != false
         end
 
         def formatted_counts(count)
-          { 'value' => count, 'exact' => exact(count), 'compact' => compact(count) }
+          { 'value' => count, 'exact' => CountFormat.exact(count), 'compact' => CountFormat.compact(count) }
         end
 
         # The first GitHub Sponsors account in .github/FUNDING.yml, looked for
@@ -127,19 +156,6 @@ module Jekyll
           return value.to_i if value.is_a?(String) && value.match?(/\A\d+\z/)
 
           nil
-        end
-
-        def exact(count)
-          count.to_s.reverse.scan(/\d{1,3}/).join(',').reverse
-        end
-
-        # 950, 4.5k, 26k, 1.2M: what the browser shows once it has the count.
-        def compact(count)
-          return count.to_s if count < 1000
-
-          value, unit = count >= 1_000_000 ? [count / 1_000_000.0, 'M'] : [count / 1000.0, 'k']
-          text = value >= 100 || (unit == 'M' && value >= 10) ? value.round.to_s : format('%.1f', value)
-          "#{text.sub(/\.0\z/, '')}#{unit}"
         end
       end
     end

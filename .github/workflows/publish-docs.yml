@@ -95,6 +95,9 @@ jobs:
         env:
           JEKYLL_ENV: production
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Lets the build read the star count without GitHub's
+          # anonymous rate limit, so it is baked into the page.
+          GITHUB_TOKEN: ${{ github.token }}
         run: bundle exec jekyll-vitepress build --baseurl "$BASE_PATH" --destination _site
 
       - name: Check for IndexNow
