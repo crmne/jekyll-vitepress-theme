@@ -1,0 +1,18 @@
+{%- comment -%}
+  The header call to action: one button in the top bar (and at the top of
+  the mobile menu), configured with jekyll_vitepress.nav_cta. Its colour
+  defaults to the brand colour.
+{%- endcomment -%}
+{%- assign cta = site.jekyll_vitepress.nav_cta -%}
+{%- if cta and cta != false and cta.enabled != false -%}
+  {%- assign cta_text = cta.text | default: cta.label -%}
+  {%- assign cta_url = cta.url | default: cta.link -%}
+  {%- if cta_text and cta_url -%}
+    {%- capture cta_style -%}
+      {%- if cta.color %}--vp-nav-cta-bg: {{ cta.color | escape }};{% endif -%}
+      {%- if cta.text_color %} --vp-nav-cta-text: {{ cta.text_color | escape }};{% endif -%}
+    {%- endcapture -%}
+    {%- assign cta_style = cta_style | strip -%}
+    <a class="VPNavCta VPNavCta{{ include.variant | default: 'Bar' }}" {% include link_attrs.html href=cta_url target=cta.target rel=cta.rel %}{% if cta_style != '' %} style="{{ cta_style }}"{% endif %}>{{ cta_text | escape }}</a>
+  {%- endif -%}
+{%- endif -%}

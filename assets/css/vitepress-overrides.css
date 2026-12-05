@@ -2201,3 +2201,156 @@ html.dark .only-light {
     --vp-layout-top-height: 56px;
   }
 }
+
+/* Header call to action (jekyll_vitepress.nav_cta) */
+.VPNavCta {
+  --vp-nav-cta-bg: var(--vp-c-brand-1);
+  --vp-nav-cta-text: var(--vp-c-white, #fff);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--vp-nav-cta-bg);
+  color: var(--vp-nav-cta-text);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.25s, filter 0.25s;
+}
+
+.VPNavCta:hover {
+  color: var(--vp-nav-cta-text);
+  filter: brightness(0.92);
+}
+
+.VPNavCta:focus-visible {
+  outline: 2px solid var(--vp-nav-cta-bg);
+  outline-offset: 2px;
+}
+
+.VPNavCtaBar {
+  align-self: center;
+  height: 32px;
+  margin: 0 4px 0 8px;
+  padding: 0 14px;
+  font-size: 14px;
+  line-height: 32px;
+}
+
+.VPNavCtaScreen {
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px 16px;
+  font-size: 15px;
+}
+
+/* With a call to action the bar needs more room, so between 1280px and
+   1439px the appearance switch and social buttons stay in the "..." menu,
+   as they do below 1280px. */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarSocialLinks,
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarAppearance {
+    display: none;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra {
+    position: relative;
+    display: block;
+    margin-right: -12px;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .button {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    height: var(--vp-nav-height);
+    color: var(--vp-c-text-1);
+    transition: color 0.5s;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .icon {
+    font-size: 20px;
+    color: var(--vp-c-text-1);
+    transition: color 0.25s;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra:hover .icon,
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra.open .icon {
+    color: var(--vp-c-text-2);
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .menu {
+    position: absolute;
+    top: calc(var(--vp-nav-height) / 2 + 20px);
+    right: 0;
+    z-index: calc(var(--vp-z-index-nav) + 1);
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .VPMenu {
+    border-radius: 12px;
+    padding: 12px;
+    min-width: 128px;
+    border: 1px solid var(--vp-c-divider);
+    background-color: var(--vp-c-bg-elv);
+    box-shadow: var(--vp-shadow-3);
+    transition: background-color 0.5s;
+    max-height: calc(100vh - var(--vp-nav-height));
+    overflow-y: auto;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .group {
+    margin: 0 -12px;
+    padding: 0 12px 12px;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .group + .group {
+    border-top: 1px solid var(--vp-c-divider);
+    padding: 11px 12px 12px;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .group:last-child {
+    padding-bottom: 0;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .item {
+    padding: 0 16px;
+    white-space: nowrap;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .item.appearance,
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .item.social-links {
+    display: flex;
+    align-items: center;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .item.appearance {
+    min-width: 176px;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .label {
+    flex-grow: 1;
+    margin: 0;
+    line-height: 28px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--vp-c-text-2);
+    transition: color 0.5s;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .action {
+    padding-left: 24px;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .appearance-action {
+    margin-right: -2px;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .social-links-list {
+    margin: -4px -8px;
+    justify-content: center;
+  }
+
+  .VPNavBar:has(.VPNavCtaBar) .VPNavBarExtra .social-links-list .VPNavBarStar {
+    margin-right: 2px;
+  }
+}

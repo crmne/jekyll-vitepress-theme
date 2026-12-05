@@ -351,6 +351,25 @@ Top navbar links:
 ```
 {: data-title="_data/navigation.yml"}
 
+#### Header call to action
+
+One button at the end of the top navbar links, and at the top of the mobile
+menu. It uses the brand colour unless you give it one:
+
+```yaml
+jekyll_vitepress:
+  nav_cta:
+    text: Get started
+    url: /getting-started/
+    color: "#c2410c"      # optional; defaults to --vp-c-brand-1
+    text_color: "#ffffff" # optional
+```
+{: data-title="_config.yml"}
+
+`label` and `link` work as aliases for `text` and `url`. External URLs open in
+a new tab, like other theme links; set `target` or `rel` to change that.
+`enabled: false` hides it.
+
 ### Sidebar (`_data/sidebar.yml`)
 
 Collection-driven sidebar groups:

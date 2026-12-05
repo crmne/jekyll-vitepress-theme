@@ -99,6 +99,7 @@
               {% for item in nav_items %}
                 {% include nav_menu_link.html item=item link_class='VPNavBarMenuLink' has_sidebar=include.has_sidebar %}
               {% endfor %}
+              {% include nav_cta.html variant='Bar' %}
 
               {% if versions and versions.items and versions.items.size > 0 %}
                 <div class="VPVersionSelector" id="vp-version-selector">
@@ -196,6 +197,7 @@
         {% for item in nav_items %}
           {% include nav_menu_link.html item=item link_class='VPNavScreenMenuLink' has_sidebar=include.has_sidebar %}
         {% endfor %}
+        {% include nav_cta.html variant='Screen' %}
       </nav>
 
       {% if versions and versions.items and versions.items.size > 0 %}
