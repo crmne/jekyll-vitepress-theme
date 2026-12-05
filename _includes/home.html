@@ -117,22 +117,32 @@
                 {% else %}
                   {% assign hero_install_lines = '' | split: '' | push: hero_install %}
                 {% endif %}
+                {%- comment -%}
+                  Every line sits in one box with one Copy button, which copies
+                  all the lines, one per line.
+                {%- endcomment -%}
+                {% assign hero_install_label = nil %}
                 <div class="VPHeroInstall">
-                  {% for hero_install_line in hero_install_lines %}
-                    {% assign hero_install_line_kind = hero_install_line | jsonify | slice: 0 %}
-                    {% if hero_install_line_kind == '{' %}
-                      {% assign hero_install_command = hero_install_line.command %}
-                      {% assign hero_install_label = hero_install_line.label %}
-                    {% else %}
-                      {% assign hero_install_command = hero_install_line %}
-                      {% assign hero_install_label = nil %}
-                    {% endif %}
-                    {% assign hero_install_label = hero_install_label | default: 'Copy the command' %}
-                    <div class="VPHeroInstallLine">
-                      <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span>{% include hero_install_command.html command=hero_install_command %}</code>
-                      <button type="button" class="VPHeroInstallCopy" data-vp-hero-copy aria-label="{{ hero_install_label | escape }}">Copy</button>
+                  <div class="VPHeroInstallLine">
+                    <div class="VPHeroInstallCommands">
+                      {% for hero_install_line in hero_install_lines %}
+                        {% assign hero_install_line_kind = hero_install_line | jsonify | slice: 0 %}
+                        {% if hero_install_line_kind == '{' %}
+                          {% assign hero_install_command = hero_install_line.command %}
+                          {% assign hero_install_label = hero_install_label | default: hero_install_line.label %}
+                        {% else %}
+                          {% assign hero_install_command = hero_install_line %}
+                        {% endif %}
+                        <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span>{% include hero_install_command.html command=hero_install_command %}</code>
+                      {% endfor %}
                     </div>
-                  {% endfor %}
+                    {% if hero_install_lines.size > 1 %}
+                      {% assign hero_install_label = hero_install_label | default: 'Copy the commands' %}
+                    {% else %}
+                      {% assign hero_install_label = hero_install_label | default: 'Copy the command' %}
+                    {% endif %}
+                    <button type="button" class="VPHeroInstallCopy" data-vp-hero-copy aria-label="{{ hero_install_label | escape }}">Copy</button>
+                  </div>
                 </div>
               {% else %}
                 {% include hero_download.html download=hero_download %}

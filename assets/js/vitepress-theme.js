@@ -1417,12 +1417,17 @@
       return;
     }
 
-    var source = button.parentNode && button.parentNode.querySelector('[data-vp-hero-copy-text]');
-    if (!source) {
+    // Every command beside this button, one per line.
+    var sources = button.parentNode ? button.parentNode.querySelectorAll('[data-vp-hero-copy-text]') : [];
+    if (!sources.length) {
       return;
     }
 
-    writeToClipboard(source.textContent.trim())
+    var text = Array.prototype.map.call(sources, function (source) {
+      return source.textContent.trim();
+    }).join('\n');
+
+    writeToClipboard(text)
       .then(function () {
         button.classList.add('copied');
         button.textContent = 'Copied';

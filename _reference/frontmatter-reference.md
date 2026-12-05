@@ -70,7 +70,7 @@ hero:
   install: bundle add project
 ```
 
-- `hero.install`: the command, `{ command:, label: }` to name its Copy button for screen readers, or a list of either for several steps, each with its own Copy button. Phones wrap a command only between words.
+- `hero.install`: the command, `{ command:, label: }` to name its Copy button for screen readers, or a list of either for several steps, shown in one box with one Copy button that copies every line. Phones wrap a command only between words.
 - `hero.download`: for apps, in place of `install`: one install block with a tab for each system, the visitor's own selected. `linux_command` is the Linux tab's command, with Copy. `macos` and `windows` are download addresses for a "Download for Mac" or "Download for Windows" button (`windows_arm` is used on Windows on Arm), and `macos_command` and `windows_command` add a Homebrew or winget line with Copy. Only the systems you set get a tab.
 - `hero.note`: a short line under the call to action, in Markdown, such as what an install script does.
 - `hero.social`: the Star and Sponsor row shows under `install` or `download` when either button is configured; `false` hides it, `true` shows it without them. Star and Sponsor entries in `hero.actions` are left out then, so neither appears twice.

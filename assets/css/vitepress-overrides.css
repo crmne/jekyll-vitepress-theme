@@ -2382,6 +2382,13 @@ html.dark .only-light {
   min-width: 0;
 }
 
+.VPHeroInstallCommands {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
 .VPHeroInstallCommand {
   display: block;
   min-width: 0;

@@ -76,10 +76,11 @@ class HeroStarTest < Minitest::Test
     end
   end
 
-  def test_install_lines_each_get_a_copy_button_and_star_actions_do_not_repeat
+  def test_install_lines_share_one_copy_button_and_star_actions_do_not_repeat
     build({}, 'github_sponsor' => { 'user' => 'someone' }) do |pages|
       page = pages.fetch('install_lines')
-      assert_equal 2, page.scan('<div class="VPHeroInstallLine">').length
+      assert_equal 2, page.scan('<code class="VPHeroInstallCommand">').length
+      assert_equal 1, page.scan('data-vp-hero-copy ').length
       assert_includes page, 'aria-label="Copy the init command"'
       assert_includes page, '<span class="VPHeroInstallSegment">--group</span>'
       assert_includes page, 'Read the guide'
