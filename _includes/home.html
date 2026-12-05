@@ -63,6 +63,37 @@
               {% endfor %}
             </div>
           {% endif %}
+
+          {% assign hero_install = home_hero.install %}
+          {% assign hero_download = home_hero.download %}
+          {% if hero_install or hero_download %}
+            <div class="VPHeroCta">
+              {% if hero_install %}
+                {% assign hero_install_command = hero_install.command | default: hero_install %}
+                {% assign hero_install_label = hero_install.label | default: 'Copy the install command' %}
+                <div class="VPHeroInstall">
+                  <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span><span data-vp-hero-copy-text>{{ hero_install_command | escape }}</span></code>
+                  <button type="button" class="VPHeroInstallCopy" data-vp-hero-copy aria-label="{{ hero_install_label | escape }}">Copy</button>
+                </div>
+              {% else %}
+                <a class="VPButton big brand VPHeroDownload" {% include link_attrs.html href=hero_download.link target=hero_download.target rel=hero_download.rel %}>{{ hero_download.text | default: 'Download' }}</a>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          {% assign hero_social_wanted = false %}
+          {% if home_hero.social == true %}
+            {% assign hero_social_wanted = true %}
+          {% elsif home_hero.social != false and hero_install or home_hero.social != false and hero_download %}
+            {% assign hero_social_wanted = true %}
+          {% endif %}
+          {% if hero_social_wanted %}
+            {% capture hero_social_buttons %}{% if hero_star_available %}{% include github_star_button.html %}{% endif %}{% include github_sponsor_button.html %}{% endcapture %}
+            {% assign hero_social_buttons = hero_social_buttons | strip %}
+            {% if hero_social_buttons != '' %}
+              <div class="VPHeroSocial">{{ hero_social_buttons }}</div>
+            {% endif %}
+          {% endif %}
         </div>
 
         {% if hero_image %}

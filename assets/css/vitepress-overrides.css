@@ -2381,3 +2381,94 @@ html.dark .only-light {
     margin-right: 2px;
   }
 }
+
+/* Home hero call to action: one large install command (or Download button)
+   with Copy, then a quiet row with Star and Sponsor. The blocks are inline,
+   so a site that centres the hero's text centres them too. */
+.VPHeroCta {
+  margin-top: 32px;
+  max-width: 100%;
+}
+
+.VPHeroInstall {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+  padding: 10px 10px 10px 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  vertical-align: middle;
+}
+
+.VPHeroInstallCommand {
+  display: block;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 0;
+  background: none;
+  color: var(--vp-c-text-1);
+  font: 500 16px/1.6 var(--vp-font-family-mono);
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.VPHeroInstallPrompt {
+  margin-right: 0.6em;
+  color: var(--vp-c-text-3);
+  user-select: none;
+}
+
+.VPHeroInstallCopy {
+  flex: none;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.VPHeroInstallCopy:hover,
+.VPHeroInstallCopy:focus-visible {
+  border-color: var(--vp-c-brand-1);
+}
+
+.VPHeroInstallCopy.copied {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.VPHeroSocial {
+  margin-top: 16px;
+}
+
+.VPHeroSocial .VPMetricButton {
+  margin: 0 4px 8px 0;
+}
+
+@media (max-width: 480px) {
+  .VPHeroInstall {
+    display: flex;
+    gap: 10px;
+    padding-left: 14px;
+  }
+
+  /* Phones wrap a long command at its spaces rather than hide its end. */
+  .VPHeroInstallCommand {
+    overflow-x: visible;
+    font-size: 14px;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .VPHeroInstallPrompt {
+    display: none;
+  }
+}

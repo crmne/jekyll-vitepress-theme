@@ -58,6 +58,20 @@ class HeroStarTest < Minitest::Test
                  site.config['jekyll_vitepress_github_star_count'])
   end
 
+  def test_install_hero_has_the_command_then_a_quiet_star_and_sponsor_row
+    build({}, 'github_sponsor' => { 'user' => 'someone' }) do |pages|
+      install = pages.fetch('install')
+      assert_includes install, '<span data-vp-hero-copy-text>bundle add project</span>'
+      assert_includes install, 'data-vp-hero-copy'
+      social = install[install.index('<div class="VPHeroSocial">')..]
+      assert_includes social, 'class="VPMetricButton VPMetricButtonGithub no-icon"'
+      assert_includes social, 'class="VPMetricButton VPMetricButtonSponsor no-icon"'
+      assert_operator social.index('VPMetricButtonGithub'), :<, social.index('VPMetricButtonSponsor')
+      refute_includes install, 'vpi-social-github" aria-hidden="true"></span>\n    <span class="VPMetricButtonText">Sponsor'
+      refute_includes install, 'VPHeroStar'
+    end
+  end
+
   def test_sponsor_action_sits_after_the_star
     build({}, 'github_sponsor' => { 'user' => 'someone' }) do |pages|
       swap = pages.fetch('swap')
@@ -121,7 +135,8 @@ class HeroStarTest < Minitest::Test
       yield({
         'index' => File.read(File.join(destination, 'index.html')),
         'swap' => File.read(File.join(destination, 'swap', 'index.html')),
-        'fallback' => File.read(File.join(destination, 'fallback', 'index.html'))
+        'fallback' => File.read(File.join(destination, 'fallback', 'index.html')),
+        'install' => File.read(File.join(destination, 'install', 'index.html'))
       })
     end
   end

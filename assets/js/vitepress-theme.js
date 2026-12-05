@@ -1409,6 +1409,36 @@
 
   addCopyButtons();
 
+  // The home hero's install command. Bound once on the document, so it keeps
+  // working after pages change without a reload.
+  document.addEventListener('click', function (event) {
+    var button = event.target && event.target.closest ? event.target.closest('[data-vp-hero-copy]') : null;
+    if (!button) {
+      return;
+    }
+
+    var source = button.parentNode && button.parentNode.querySelector('[data-vp-hero-copy-text]');
+    if (!source) {
+      return;
+    }
+
+    writeToClipboard(source.textContent.trim())
+      .then(function () {
+        button.classList.add('copied');
+        button.textContent = 'Copied';
+        if (button._copyTimeout) {
+          window.clearTimeout(button._copyTimeout);
+        }
+        button._copyTimeout = window.setTimeout(function () {
+          button.classList.remove('copied');
+          button.textContent = 'Copy';
+        }, 2000);
+      })
+      .catch(function () {
+        // Ignore copy errors so the button stays usable.
+      });
+  });
+
   // Copy page as Markdown - split button with dropdown
   function copyPageMarkdown(btn) {
     if (!btn) return;

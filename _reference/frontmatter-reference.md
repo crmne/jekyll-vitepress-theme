@@ -58,6 +58,22 @@ An action with `star: true` is the GitHub Star button from `jekyll_vitepress.git
 
 If the star button is disabled or has no repository, a `star: true` action with a `link` shows as an ordinary button, and one without a `link` is left out.
 
+### The recommended hero
+
+Keep "Get started" in the header (`jekyll_vitepress.nav_cta`) and give the hero one call to action: the install command, large, with a Copy button. Under it, a quiet row shows the Star button (with its count) and the Sponsor button.
+
+```yaml
+hero:
+  name: Project
+  text: What it does, in a few words
+  tagline: One or two sentences on why.
+  install: bundle add project
+```
+
+- `hero.install`: the command, or `{ command:, label: }` to name the Copy button for screen readers.
+- `hero.download`: for apps, `{ text: Download, link: /download/ }` in its place, as a large brand button.
+- `hero.social`: the Star and Sponsor row shows under `install` or `download` when either button is configured; `false` hides it, `true` shows it without them.
+
 An action with `sponsor: true` is a quiet Sponsor button with a heart, linking to `jekyll_vitepress.github_sponsor` or, without one, to the `github:` account in `.github/FUNDING.yml`. Put it after the star; `text` and `link` override its label and address:
 
 ```yaml
