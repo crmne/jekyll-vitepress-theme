@@ -1,0 +1,58 @@
+<section class="jvp-sec jvp-all">
+  <h2 id="everything-else">Everything else you get</h2>
+  <div class="jvp-groups">
+    <div>
+      <h3>Reads like VitePress</h3>
+      <dl>
+        <div><dt><a href="{{ '/nested-sidebar-items/' | relative_url }}">A sidebar from your collections</a></dt><dd>Groups, nesting and order come from front matter you already write.</dd></div>
+        <div><dt><a href="{{ '/search-and-outline/#right-side-outline' | relative_url }}">An outline that follows you</a></dt><dd>"On this page" marks the heading you're reading.</dd></div>
+        <div><dt><a href="{{ '/code-blocks/' | relative_url }}">Code blocks you can copy</a></dt><dd>Copy buttons, language labels and file-title bars with icons.</dd></div>
+        <div><dt><a href="{{ '/custom-blocks/' | relative_url }}">Tips and warnings</a></dt><dd>VitePress-style custom containers, written in Markdown.</dd></div>
+        <div><dt><a href="{{ '/customizing-styles/#appearance-mode' | relative_url }}">Dark mode</a></dt><dd>Follows the system, with a toggle that remembers.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Made for Ruby projects</h3>
+      <dl>
+        <div><dt><a href="{{ '/extensions-to-vitepress/' | relative_url }}">Stars, sponsors and downloads</a></dt><dd>GitHub Star and Sponsor buttons, and your gem's RubyGems download count.</dd></div>
+        <div><dt><a href="{{ '/callouts-labels-buttons/' | relative_url }}">Callouts and labels</a></dt><dd>The Just the Docs-style blocks your pages may already use.</dd></div>
+        <div><dt><a href="{{ '/configuration/' | relative_url }}">Configured in YAML</a></dt><dd>Branding, nav and sidebars in <code>_config.yml</code> and <code>_data</code>.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Found and read</h3>
+      <dl>
+        <div><dt><a href="{{ '/seo-and-discovery/' | relative_url }}">Search metadata</a></dt><dd>Canonical URLs, social cards, JSON-LD, breadcrumbs, sitemap, robots, language alternates.</dd></div>
+        <div><dt><a href="{{ '/seo-and-discovery/' | relative_url }}">Docs for AI assistants</a></dt><dd><code>llms.txt</code> and <code>llms-full.txt</code>, written at build time.</dd></div>
+        <div><dt><a href="{{ '/extensions-to-vitepress/' | relative_url }}">Copy Page and View as Markdown</a></dt><dd>Readers copy any page as Markdown in one click.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Ships anywhere</h3>
+      <dl>
+        <div><dt><a href="{{ '/deployment/#github-pages' | relative_url }}">GitHub Pages</a></dt><dd>A reusable workflow builds and deploys, and can ping IndexNow.</dd></div>
+        <div><dt><a href="{{ '/deployment/#versioned-docs' | relative_url }}">Versioned docs</a></dt><dd>Latest release at the root, <code>/next/</code> for the default branch.</dd></div>
+        <div><dt><a href="{{ '/deployment/' | relative_url }}">Any static host</a></dt><dd>The output is HTML, CSS and a little JavaScript.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="jvp-sec jvp-didnt">
+  <h2 id="left-out">What you won't have to run</h2>
+  <dl>
+    <div><dt>Node and Vite</dt><dd>No <code>package.json</code> in your docs, no bundle step. Bundler is the only package manager involved.</dd></div>
+    <div><dt>An SEO plugin</dt><dd>Metadata, sitemap and robots come with the theme. Adding another generator would only duplicate them.</dd></div>
+    <div><dt>A search service</dt><dd>The index is a file the build writes. Nothing to sign up for, nothing to keep running.</dd></div>
+    <div><dt>A second docs stack</dt><dd>Your docs sit next to your gem or app, in the language it's written in.</dd></div>
+  </dl>
+</section>
+
+<section class="jvp-sec jvp-close">
+  <h2 id="start">Beautiful docs for your Ruby project, from one gem</h2>
+  {% include jvp/install_box.html %}
+  <p class="jvp-after"><a class="VPButton medium brand" href="{{ '/getting-started/' | relative_url }}">Get started</a> <a class="VPButton medium alt" href="https://github.com/crmne/jekyll-vitepress-theme" target="_blank" rel="noreferrer">Source on GitHub</a></p>
+</section>
+
+</div>
+<script src="{{ '/docs/assets/home/jvp-home.js' | relative_url }}" defer></script>

@@ -1,0 +1,117 @@
+{%- assign img = '/docs/assets/home/' | relative_url -%}
+<div class="jvp">
+
+<div class="jvp-start">
+  {% include jvp/install_box.html %}
+  <p class="jvp-after">
+    {% include rubygems_downloads_button.html show_count=true %}
+    <span><a href="https://github.com/crmne/jekyll-vitepress-theme/blob/master/LICENSE" target="_blank" rel="noreferrer">MIT</a> · <a href="https://paolino.me/ruby-deserves-beautiful-documentation/" target="_blank" rel="noreferrer">Read the story</a> · Ruby 3.1+, Jekyll 4.3+</span>
+  </p>
+</div>
+
+<figure class="jvp-shot jvp-window">
+  <img class="theme-image light" src="{{ img }}docs-light.webp" width="1440" height="900" alt="The Getting Started page of these docs: top navigation, a sidebar of collections, the page with code blocks, and an On this page outline" fetchpriority="high">
+  <img class="theme-image dark" src="{{ img }}docs-dark.webp" width="1440" height="900" alt="The same Getting Started page in dark mode" loading="lazy">
+  <figcaption>A docs page made with the theme. This site is one: open <a href="{{ '/getting-started/' | relative_url }}">Getting Started</a> to try it.</figcaption>
+</figure>
+
+<section class="jvp-sec jvp-problem">
+  <h2 id="one-toolchain">Your docs shouldn't need a second toolchain</h2>
+  <p>VitePress has one of the best docs experiences around, and it runs on Node and Vite. If your project is a gem or a Rails app, that's another stack to install, update and debug.</p>
+  <p>Jekyll VitePress Theme brings the same look to Jekyll. You write Markdown, Liquid and YAML, Ruby builds it, and you deploy static files.</p>
+</section>
+
+<section class="jvp-sec jvp-scene">
+  <div class="jvp-text">
+    <h2 id="no-reload">Pages change without a reload</h2>
+    <p>Click a link in the sidebar and only the page content changes. The navigation, sidebar and outline stay where they are, the way they do in a Rails app with Turbo Frames.</p>
+    <p>The output is still plain static HTML, so every page also loads on its own.</p>
+    <p class="jvp-more"><a href="{{ '/navigation-layout/' | relative_url }}">How the layout works</a></p>
+  </div>
+  <figure class="jvp-pair">
+    <img class="theme-image light jvp-window" src="{{ img }}nav-a-light.webp" width="960" height="600" alt="The Configuration page" loading="lazy">
+    <img class="theme-image dark jvp-window" src="{{ img }}nav-a-dark.webp" width="960" height="600" alt="The Configuration page in dark mode" loading="lazy">
+    <img class="theme-image light jvp-window" src="{{ img }}nav-b-light.webp" width="960" height="600" alt="The Code Blocks page, one click later: the same navigation and sidebar, new content" loading="lazy">
+    <img class="theme-image dark jvp-window" src="{{ img }}nav-b-dark.webp" width="960" height="600" alt="The Code Blocks page in dark mode" loading="lazy">
+    <figcaption>Configuration, then Code Blocks one click later. Only the middle changed.</figcaption>
+  </figure>
+</section>
+
+<section class="jvp-sec jvp-scene jvp-flip">
+  <div class="jvp-text">
+    <h2 id="search">Search works as soon as you build</h2>
+    <p>The build writes a search index next to your pages. Press <kbd>/</kbd>, or <kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>⌘</kbd> <kbd>K</kbd> on a Mac), and results show up as you type, with the match in context.</p>
+    <p>No search service, no account, no API key. Try it on this page.</p>
+    <p class="jvp-more"><a href="{{ '/search-and-outline/' | relative_url }}">Search and outline</a></p>
+  </div>
+  <figure>
+    <img class="theme-image light jvp-window" src="{{ img }}search-light.webp" width="960" height="600" alt="The search dialog with the query sidebar and six matching pages" loading="lazy">
+    <img class="theme-image dark jvp-window" src="{{ img }}search-dark.webp" width="960" height="600" alt="The search dialog in dark mode" loading="lazy">
+  </figure>
+</section>
+
+<section class="jvp-sec jvp-scene">
+  <div class="jvp-text">
+    <h2 id="found">Search engines and AI assistants read it right</h2>
+    <p>Set a title, a description and your URL. Every page then gets canonical links, social cards, JSON-LD with breadcrumbs, a sitemap and robots.txt, without another SEO plugin.</p>
+    <p>The build also writes <code>llms.txt</code>, an index of your docs for AI assistants, and <code>llms-full.txt</code>, every page in one Markdown file.</p>
+    <p class="jvp-more"><a href="{{ '/seo-and-discovery/' | relative_url }}">SEO and discovery</a></p>
+  </div>
+  <figure class="jvp-term">
+    <div class="jvp-term-file">_config.yml</div>
+<pre><code>title: Jekyll VitePress Theme
+description: Jekyll VitePress Theme is a VitePress-style ...
+url: "https://jekyll-vitepress.dev"</code></pre>
+    <div class="jvp-term-file">terminal</div>
+<pre><code><span class="jvp-ps">$</span> curl -s https://jekyll-vitepress.dev/llms.txt | head -3
+# Jekyll VitePress Theme
+
+&gt; Jekyll VitePress Theme is a VitePress-style documentation theme and plugin gem for Jekyll that also adds Jekyll-first extensions beyond VitePress.</code></pre>
+    <figcaption>This site's own settings, and the first lines of the file they produce.</figcaption>
+  </figure>
+</section>
+
+<section class="jvp-sec jvp-scene jvp-flip">
+  <div class="jvp-text">
+    <h2 id="versions">Readers see the docs for the version they installed</h2>
+    <p>Turn on versions and your latest release stays at the root. Work on the default branch goes to <code>/next/</code> under a banner that points back, and older major versions can stay online.</p>
+    <p>The theme's reusable GitHub Pages workflow builds every version and deploys them together.</p>
+    <p class="jvp-more"><a href="{{ '/deployment/#versioned-docs' | relative_url }}">Versioned docs</a></p>
+  </div>
+  <figure>
+    <div class="jvp-snippet"><span class="jvp-term-file">_config.yml</span><code>jekyll_vitepress:<br>&nbsp;&nbsp;versions:<br>&nbsp;&nbsp;&nbsp;&nbsp;next: true</code></div>
+    <img class="theme-image light jvp-window" src="{{ img }}next-light.webp" width="960" height="600" alt="This site's /next/ docs: a banner says they are for the unreleased version from master and links to the 1.14.0 docs, and the version menu reads Next (unreleased)" loading="lazy">
+    <img class="theme-image dark jvp-window" src="{{ img }}next-dark.webp" width="960" height="600" alt="The /next/ docs in dark mode" loading="lazy">
+  </figure>
+</section>
+
+<section class="jvp-sec jvp-proof">
+  <h2 id="in-use">Docs that already run on it</h2>
+  <p class="jvp-lede">These projects publish their docs with the theme today. Star counts from GitHub on 5 December 2026.</p>
+  <div class="jvp-sites">
+    <a class="jvp-site" href="https://rubyllm.com/" target="_blank" rel="noreferrer">
+      <img src="{{ img }}site-rubyllm.webp" width="800" height="500" alt="The RubyLLM docs home page" loading="lazy">
+      <span class="jvp-site-name">RubyLLM</span>
+      <span class="jvp-site-what">The Ruby AI framework</span>
+      <span class="jvp-site-num"><b>4,532</b> GitHub stars</span>
+    </a>
+    <a class="jvp-site" href="https://every.to/compound-engineering" target="_blank" rel="noreferrer">
+      <img src="{{ img }}site-every.webp" width="800" height="500" alt="Every's Compound Engineering site" loading="lazy">
+      <span class="jvp-site-name">Compound Engineering</span>
+      <span class="jvp-site-what">Every's skills for coding agents</span>
+      <span class="jvp-site-num"><b>26,340</b> GitHub stars</span>
+    </a>
+    <a class="jvp-site" href="https://fastframe.dev/" target="_blank" rel="noreferrer">
+      <img src="{{ img }}site-fastframe.webp" width="800" height="500" alt="The fastframe home page" loading="lazy">
+      <span class="jvp-site-name">fastframe</span>
+      <span class="jvp-site-what">Crates for native Rust desktop apps</span>
+      <span class="jvp-site-num"><b>277</b> GitHub stars</span>
+    </a>
+    <a class="jvp-site" href="https://vident-gem.diaconou.com/" target="_blank" rel="noreferrer">
+      <img src="{{ img }}site-vident.webp" width="800" height="500" alt="The Vident docs home page" loading="lazy">
+      <span class="jvp-site-name">Vident</span>
+      <span class="jvp-site-what">Type-safe Rails components with Stimulus</span>
+      <span class="jvp-site-num"><b>41</b> GitHub stars</span>
+    </a>
+  </div>
+</section>
