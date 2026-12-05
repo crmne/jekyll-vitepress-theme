@@ -14,11 +14,42 @@
   {% if home_hero %}
     {% assign hero_image = home_hero.image %}
     {% assign hero_fallback_alt = home_hero.name | default: site.title %}
-    <div class="VPHero{% if hero_image %} has-image{% endif %}">
+    {%- comment -%}
+      With hero.install or hero.download, the hero ends on that one call
+      to action and a quiet row with Star and Sponsor. Star and Sponsor
+      actions are then dropped from hero.actions, so neither shows twice.
+    {%- endcomment -%}
+    {% assign hero_install = home_hero.install %}
+    {% assign hero_download = home_hero.download %}
+    {% assign hero_has_cta = false %}
+    {% if hero_install or hero_download %}
+      {% assign hero_has_cta = true %}
+    {% endif %}
+    {% assign hero_social_wanted = false %}
+    {% if home_hero.social == true %}
+      {% assign hero_social_wanted = true %}
+    {% elsif hero_has_cta %}
+      {% unless home_hero.social == false %}
+        {% assign hero_social_wanted = true %}
+      {% endunless %}
+    {% endif %}
+
+    {%- comment -%}
+      The install/download hero is centred unless hero.align says left; any
+      hero can ask for align: center. hero.logo.size sets the logo's height.
+    {%- endcomment -%}
+    {% assign hero_centered = false %}
+    {% if home_hero.align == 'center' %}
+      {% assign hero_centered = true %}
+    {% elsif hero_has_cta and hero_image == nil and home_hero.align != 'left' %}
+      {% assign hero_centered = true %}
+    {% endif %}
+    {% assign hero_logo_size = home_hero.logo.size %}
+    <div class="VPHero{% if hero_image %} has-image{% endif %}{% if hero_centered %} is-centered{% endif %}{% if hero_has_cta %} has-cta{% endif %}">
       <div class="container">
         <div class="main">
           {% if home_hero.logo %}
-            <div class="hero-logo">
+            <div class="hero-logo"{% if hero_logo_size %} style="--vp-hero-logo-size: {{ hero_logo_size | plus: 0 }}px"{% endif %}>
               {% include vp_image.html image=home_hero.logo class='hero-logo-image' default_alt=hero_fallback_alt default_width="560" default_height="160" %}
             </div>
           {% endif %}
@@ -39,9 +70,11 @@
           {% endif %}
 
           {% if home_hero.actions and home_hero.actions.size > 0 %}
-            <div class="actions">
+            {% capture hero_actions_html %}
               {% for action in home_hero.actions %}
-                {% if action.star == true and hero_star_available %}
+                {% if hero_social_wanted and action.star == true %}
+                {% elsif hero_social_wanted and action.sponsor == true %}
+                {% elsif action.star == true and hero_star_available %}
                   <div class="action">
                     {% include github_star_button.html variant='hero' %}
                   </div>
@@ -61,32 +94,53 @@
                   </div>
                 {% endif %}
               {% endfor %}
-            </div>
+            {% endcapture %}
+            {% assign hero_actions_html = hero_actions_html | strip %}
+            {% if hero_actions_html != '' %}
+              <div class="actions">
+                {{ hero_actions_html }}
+              </div>
+            {% endif %}
           {% endif %}
 
-          {% assign hero_install = home_hero.install %}
-          {% assign hero_download = home_hero.download %}
-          {% if hero_install or hero_download %}
+          {% if hero_has_cta %}
             <div class="VPHeroCta">
               {% if hero_install %}
-                {% assign hero_install_command = hero_install.command | default: hero_install %}
-                {% assign hero_install_label = hero_install.label | default: 'Copy the install command' %}
+                {%- comment -%}
+                  hero.install is a command, { command:, label: }, or a list of
+                  either: each line gets its own Copy button. Words are kept
+                  whole, so a phone wraps the command only at its spaces.
+                {%- endcomment -%}
+                {% assign hero_install_kind = hero_install | jsonify | slice: 0 %}
+                {% if hero_install_kind == '[' %}
+                  {% assign hero_install_lines = hero_install %}
+                {% else %}
+                  {% assign hero_install_lines = '' | split: '' | push: hero_install %}
+                {% endif %}
                 <div class="VPHeroInstall">
-                  <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span><span data-vp-hero-copy-text>{{ hero_install_command | escape }}</span></code>
-                  <button type="button" class="VPHeroInstallCopy" data-vp-hero-copy aria-label="{{ hero_install_label | escape }}">Copy</button>
+                  {% for hero_install_line in hero_install_lines %}
+                    {% assign hero_install_line_kind = hero_install_line | jsonify | slice: 0 %}
+                    {% if hero_install_line_kind == '{' %}
+                      {% assign hero_install_command = hero_install_line.command %}
+                      {% assign hero_install_label = hero_install_line.label %}
+                    {% else %}
+                      {% assign hero_install_command = hero_install_line %}
+                      {% assign hero_install_label = nil %}
+                    {% endif %}
+                    {% assign hero_install_label = hero_install_label | default: 'Copy the command' %}
+                    {% assign hero_install_words = hero_install_command | strip | split: ' ' %}
+                    <div class="VPHeroInstallLine">
+                      <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span><span data-vp-hero-copy-text>{% for word in hero_install_words %}<span class="VPHeroInstallWord">{{ word | escape }}</span>{% unless forloop.last %}&#32;{% endunless %}{% endfor %}</span></code>
+                      <button type="button" class="VPHeroInstallCopy" data-vp-hero-copy aria-label="{{ hero_install_label | escape }}">Copy</button>
+                    </div>
+                  {% endfor %}
                 </div>
               {% else %}
-                <a class="VPButton big brand VPHeroDownload" {% include link_attrs.html href=hero_download.link target=hero_download.target rel=hero_download.rel %}>{{ hero_download.text | default: 'Download' }}</a>
+                {% include hero_download.html download=hero_download %}
               {% endif %}
             </div>
           {% endif %}
 
-          {% assign hero_social_wanted = false %}
-          {% if home_hero.social == true %}
-            {% assign hero_social_wanted = true %}
-          {% elsif home_hero.social != false and hero_install or home_hero.social != false and hero_download %}
-            {% assign hero_social_wanted = true %}
-          {% endif %}
           {% if hero_social_wanted %}
             {% capture hero_social_buttons %}{% if hero_star_available %}{% include github_star_button.html %}{% endif %}{% include github_sponsor_button.html %}{% endcapture %}
             {% assign hero_social_buttons = hero_social_buttons | strip %}

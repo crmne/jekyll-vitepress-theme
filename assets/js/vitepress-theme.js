@@ -1439,6 +1439,77 @@
       });
   });
 
+  // The hero's Download button follows the visitor's system. Phones and
+  // unknown systems keep the plain link to the download page.
+  function visitorPlatform() {
+    var platform = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
+    var agent = (navigator.userAgent || '').toLowerCase();
+    if (/android|iphone|ipad|ipod/.test(agent) || (navigator.userAgentData && navigator.userAgentData.mobile)) {
+      return 'mobile';
+    }
+    if (platform.indexOf('win') === 0 || agent.indexOf('windows') >= 0) {
+      return 'windows';
+    }
+    if (platform.indexOf('mac') === 0 || agent.indexOf('mac os') >= 0) {
+      return 'macos';
+    }
+    if (platform.indexOf('linux') >= 0 || agent.indexOf('linux') >= 0 || agent.indexOf('x11') >= 0) {
+      return 'linux';
+    }
+    return 'other';
+  }
+
+  var downloadLabels = {
+    windows: ['Download for Windows', 'Windows installer (.msi)'],
+    macos: ['Download for Mac', 'Apple Silicon and Intel (.dmg)'],
+    linux: ['Install on Linux', 'run this in a terminal']
+  };
+
+  function setupDownloadButtons(rootElement) {
+    var os = visitorPlatform();
+    (rootElement || document).querySelectorAll('[data-vp-download]').forEach(function (box) {
+      var link = box.querySelector('[data-vp-download-link]');
+      var note = box.querySelector('[data-vp-download-note]');
+      var version = box.getAttribute('data-version');
+      var target = box.getAttribute('data-' + os);
+      var hasLinuxCommand = box.getAttribute('data-linux-command') === 'true';
+      var label = downloadLabels[os];
+      if (!link || !label || (!target && !(os === 'linux' && hasLinuxCommand))) {
+        return;
+      }
+
+      if (target) {
+        link.href = target;
+      }
+      link.textContent = label[0];
+      if (note) {
+        note.textContent = (version ? version + ' · ' : '') + label[1];
+      }
+      if (os === 'linux') {
+        var linuxLabel = box.querySelector('[data-vp-download-linux-label]');
+        if (linuxLabel) {
+          linuxLabel.hidden = true;
+        }
+      }
+
+      var windowsArm = box.getAttribute('data-windows-arm');
+      if (os === 'windows' && windowsArm && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+        navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (values) {
+          if (values.architecture === 'arm') {
+            link.href = windowsArm;
+            if (note) {
+              note.textContent = (version ? version + ' · ' : '') + 'Windows on ARM installer (.msi)';
+            }
+          }
+        }).catch(function () {
+          // Keep the x64 installer.
+        });
+      }
+    });
+  }
+
+  setupDownloadButtons(document);
+
   // Copy page as Markdown - split button with dropdown
   function copyPageMarkdown(btn) {
     if (!btn) return;
@@ -2384,6 +2455,7 @@
       syncPersistentNavState();
       refreshDocPageState();
       loadMetricButtons(event.target);
+      setupDownloadButtons(event.target);
       formatLastUpdatedTimes(event.target);
 
       var pendingHash = consumePendingDocFrameHash();

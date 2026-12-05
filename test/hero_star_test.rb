@@ -61,7 +61,9 @@ class HeroStarTest < Minitest::Test
   def test_install_hero_has_the_command_then_a_quiet_star_and_sponsor_row
     build({}, 'github_sponsor' => { 'user' => 'someone' }) do |pages|
       install = pages.fetch('install')
-      assert_includes install, '<span data-vp-hero-copy-text>bundle add project</span>'
+      words = %w[bundle add project].map { |word| %(<span class="VPHeroInstallWord">#{word}</span>) }
+      assert_includes install, "<span data-vp-hero-copy-text>#{words.join('&#32;')}</span>"
+      assert_includes install, 'class="VPHero is-centered has-cta"'
       assert_includes install, 'data-vp-hero-copy'
       social = install[install.index('<div class="VPHeroSocial">')..]
       assert_includes social, 'class="VPMetricButton VPMetricButtonGithub no-icon"'
@@ -69,6 +71,35 @@ class HeroStarTest < Minitest::Test
       assert_operator social.index('VPMetricButtonGithub'), :<, social.index('VPMetricButtonSponsor')
       refute_includes install, 'vpi-social-github" aria-hidden="true"></span>\n    <span class="VPMetricButtonText">Sponsor'
       refute_includes install, 'VPHeroStar'
+    end
+  end
+
+  def test_install_lines_each_get_a_copy_button_and_star_actions_do_not_repeat
+    build({}, 'github_sponsor' => { 'user' => 'someone' }) do |pages|
+      page = pages.fetch('install_lines')
+      assert_equal 2, page.scan('<div class="VPHeroInstallLine">').length
+      assert_includes page, 'aria-label="Copy the init command"'
+      assert_includes page, '<span class="VPHeroInstallWord">--group</span>'
+      assert_includes page, 'Read the guide'
+      refute_includes page, 'VPHeroStar'
+      refute_includes page, 'VPHeroSponsor'
+      assert_equal 1, page.scan('VPMetricButtonSponsor no-icon').length
+      assert_includes page, 'style="--vp-hero-logo-size: 72px"'
+    end
+  end
+
+  def test_download_hero_carries_each_system_and_the_linux_line
+    build do |pages|
+      page = pages.fetch('download')
+      assert_includes page, 'class="VPHero has-cta"'
+      assert_includes page, 'data-windows="https://example.test/app-x64.msi"'
+      assert_includes page, 'data-windows-arm="https://example.test/app-arm64.msi"'
+      assert_includes page, 'data-macos="https://example.test/app.dmg"'
+      assert_includes page, 'data-linux-command="true"'
+      assert_match(%r{href="/download/"[^>]*data-vp-download-link>Download App</a>}, page)
+      assert_includes page, 'v1.2.3 · for Linux, Mac and Windows'
+      assert_includes page, '<span class="VPHeroInstallWord">https://example.test/install</span>'
+      assert_includes page, 'Other ways to install'
     end
   end
 
@@ -136,7 +167,9 @@ class HeroStarTest < Minitest::Test
         'index' => File.read(File.join(destination, 'index.html')),
         'swap' => File.read(File.join(destination, 'swap', 'index.html')),
         'fallback' => File.read(File.join(destination, 'fallback', 'index.html')),
-        'install' => File.read(File.join(destination, 'install', 'index.html'))
+        'install' => File.read(File.join(destination, 'install', 'index.html')),
+        'install_lines' => File.read(File.join(destination, 'install-lines', 'index.html')),
+        'download' => File.read(File.join(destination, 'download-hero', 'index.html'))
       })
     end
   end

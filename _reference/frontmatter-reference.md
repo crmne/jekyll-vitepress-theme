@@ -70,11 +70,13 @@ hero:
   install: bundle add project
 ```
 
-- `hero.install`: the command, or `{ command:, label: }` to name the Copy button for screen readers.
-- `hero.download`: for apps, `{ text: Download, link: /download/ }` in its place, as a large brand button.
-- `hero.social`: the Star and Sponsor row shows under `install` or `download` when either button is configured; `false` hides it, `true` shows it without them.
+- `hero.install`: the command, `{ command:, label: }` to name its Copy button for screen readers, or a list of either for several steps, each with its own Copy button. Phones wrap a command only between words.
+- `hero.download`: for apps, a large Download button in its place. `text` and `link` are what phones and browsers without JavaScript get; `windows`, `windows_arm`, `macos` and `linux` are per-system addresses, and the button then reads "Download for Windows", "Download for Mac" or "Install on Linux". `version` and `note` fill the line under it, `linux_command` adds a Linux command with Copy, and `other: { text:, link: }` a link to other ways to install.
+- `hero.social`: the Star and Sponsor row shows under `install` or `download` when either button is configured; `false` hides it, `true` shows it without them. Star and Sponsor entries in `hero.actions` are left out then, so neither appears twice.
+- `hero.align`: a hero with `install` or `download` and no image is centred; `left` keeps it left-aligned, and `center` centres any hero.
+- `hero.logo.size`: the logo's height in pixels. In a hero with `install` or `download` the logo is an icon above the name, 88 px tall unless this says otherwise.
 
-An action with `sponsor: true` is a quiet Sponsor button with a heart, linking to `jekyll_vitepress.github_sponsor` or, without one, to the `github:` account in `.github/FUNDING.yml`. Put it after the star; `text` and `link` override its label and address:
+An action with `sponsor: true` is a quiet Sponsor button with a heart, linking to `jekyll_vitepress.github_sponsor` or, without one, to the `github:` account in `.github/FUNDING.yml`. Use it in heroes without `install` or `download` (those already show Sponsor in the row under the call to action), after the star; `text` and `link` override its label and address:
 
 ```yaml
 hero:

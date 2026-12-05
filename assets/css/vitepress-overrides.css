@@ -1995,6 +1995,61 @@ html.dark .only-light {
   }
 }
 
+/* A logo in the install/download hero, or one given a size, is an icon
+   above the name: --vp-hero-logo-size tall (88px unless hero.logo.size
+   says otherwise), its own width, in light and dark alike. */
+.VPHome .VPHero.has-cta .hero-logo-image,
+.VPHome .VPHero .hero-logo[style] .hero-logo-image {
+  width: auto;
+  max-width: 100%;
+  height: var(--vp-hero-logo-size, 88px);
+}
+
+.VPHome .VPHero.has-cta .hero-logo {
+  margin-bottom: var(--vp-hero-space-1);
+}
+
+/* A centred hero: logo, name, text, tagline and calls to action. */
+.VPHero.is-centered .container {
+  justify-content: center;
+}
+
+.VPHero.is-centered .main {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.VPHero.is-centered .heading {
+  align-items: center;
+}
+
+.VPHero.is-centered .name,
+.VPHero.is-centered .text {
+  max-width: none;
+  margin-right: auto;
+  margin-left: auto;
+  text-wrap: balance;
+}
+
+.VPHero.is-centered .tagline {
+  max-width: 680px;
+  margin-right: auto;
+  margin-left: auto;
+  text-wrap: balance;
+}
+
+.VPHero.is-centered .actions {
+  justify-content: center;
+}
+
+.VPHero.is-centered .hero-logo,
+.VPHero.is-centered .hero-logo-image {
+  margin-right: auto;
+  margin-left: auto;
+}
+
 /* Copy as Markdown button group */
 .vp-doc-header {
   display: flex;
@@ -2274,22 +2329,57 @@ html.dark .only-light {
 
 /* Home hero call to action: one large install command (or Download button)
    with Copy, then a quiet row with Star and Sponsor. The blocks are inline,
-   so a site that centres the hero's text centres them too. */
+   so a site that centres the hero's text centres them too.
+
+   One two-step spacing scale sets every gap in this hero: step 1 between
+   the headline and subhead and between the install box and the rows under
+   it, step 2 between the subhead and the install box. Sites reuse the two
+   variables for their own rows (badges, a meta line). */
+.VPHome .VPHero {
+  --vp-hero-space-1: 12px;
+  --vp-hero-space-2: 24px;
+}
+
+@media (min-width: 640px) {
+  .VPHome .VPHero {
+    --vp-hero-space-1: 16px;
+    --vp-hero-space-2: 32px;
+  }
+}
+
+.VPHero .main:has(> .VPHeroCta) > .tagline {
+  padding-top: var(--vp-hero-space-1);
+}
+
+.VPHero .main:has(> .VPHeroCta) > .actions {
+  padding-top: var(--vp-hero-space-2);
+}
+
 .VPHeroCta {
-  margin-top: 32px;
+  margin-top: var(--vp-hero-space-2);
   max-width: 100%;
+  line-height: 0;
 }
 
 .VPHeroInstall {
   display: inline-flex;
-  align-items: center;
-  gap: 16px;
+  flex-direction: column;
+  gap: 8px;
   max-width: 100%;
   padding: 10px 10px 10px 20px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
   background: var(--vp-c-bg-soft);
   vertical-align: middle;
+  text-align: left;
+}
+
+.VPHeroInstallLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
 }
 
 .VPHeroInstallCommand {
@@ -2302,6 +2392,10 @@ html.dark .only-light {
   font: 500 16px/1.6 var(--vp-font-family-mono);
   white-space: nowrap;
   scrollbar-width: none;
+}
+
+.VPHeroInstallWord {
+  white-space: nowrap;
 }
 
 .VPHeroInstallPrompt {
@@ -2335,27 +2429,29 @@ html.dark .only-light {
 }
 
 .VPHeroSocial {
-  margin-top: 16px;
+  margin-top: var(--vp-hero-space-1);
+  line-height: 0;
 }
 
 .VPHeroSocial .VPMetricButton {
-  margin: 0 4px 8px 0;
+  margin: 0 4px;
 }
 
 @media (max-width: 480px) {
   .VPHeroInstall {
     display: flex;
-    gap: 10px;
     padding-left: 14px;
   }
 
-  /* Phones wrap a long command at its spaces rather than hide its end. */
+  .VPHeroInstallLine {
+    gap: 10px;
+  }
+
+  /* Phones wrap a long command at its spaces rather than hide its end;
+     each word stays whole. */
   .VPHeroInstallCommand {
-    overflow-x: visible;
     font-size: 14px;
-    text-align: left;
     white-space: normal;
-    overflow-wrap: anywhere;
   }
 
   .VPHeroInstallPrompt {
@@ -2370,4 +2466,34 @@ html.dark .only-light {
   .VPNavBar:has(.VPNavCtaBar) .VPNavBarSocialLinks .VPNavBarStarText {
     display: none;
   }
+}
+
+/* The hero's Download button, its note, and the Linux command under it. */
+.VPHeroDownloadBox {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: inherit;
+  gap: var(--vp-hero-space-1);
+  max-width: 100%;
+}
+
+.VPHero.is-centered .VPHeroDownloadBox {
+  align-items: center;
+}
+
+.VPHeroDownloadNote,
+.VPHeroDownloadLinuxLabel,
+.VPHeroDownloadOther {
+  margin: 0;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.VPHeroDownloadNote {
+  margin-top: -8px;
+}
+
+.VPHeroDownloadLinuxLabel[hidden] {
+  display: none;
 }

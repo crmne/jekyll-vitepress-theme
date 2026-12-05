@@ -1,0 +1,36 @@
+{%- comment -%}
+  The hero's Download button. Without JavaScript, or on a phone, it is a plain
+  link to download.link. Where scripts run it follows the visitor's system:
+  download.windows (and windows_arm), download.macos or download.linux, with
+  the text "Download for Windows" / "Download for Mac" / "Install on Linux".
+  download.linux_command adds a Linux command line under it with Copy.
+{%- endcomment -%}
+{%- assign dl = include.download -%}
+{%- assign dl_link = dl.link | default: dl.url -%}
+{%- assign dl_text = dl.text | default: 'Download' -%}
+{%- assign dl_version = dl.version -%}
+{%- capture dl_note -%}{% if dl_version %}{{ dl_version }}{% if dl.note %} · {% endif %}{% endif %}{{ dl.note }}{%- endcapture -%}
+<div class="VPHeroDownloadBox" data-vp-download data-version="{{ dl_version | escape }}"
+  {%- if dl.windows %} data-windows="{{ dl.windows | escape }}"{% endif %}
+  {%- if dl.windows_arm %} data-windows-arm="{{ dl.windows_arm | escape }}"{% endif %}
+  {%- if dl.macos %} data-macos="{{ dl.macos | escape }}"{% endif %}
+  {%- if dl.linux %} data-linux="{{ dl.linux | escape }}"{% endif %}
+  {%- if dl.linux_command %} data-linux-command="true"{% endif %}>
+  <a class="VPButton big brand VPHeroDownload" {% include link_attrs.html href=dl_link target=dl.target rel=dl.rel %} data-vp-download-link>{{ dl_text | escape }}</a>
+  {%- if dl_note != '' %}
+  <p class="VPHeroDownloadNote" data-vp-download-note>{{ dl_note | escape }}</p>
+  {%- endif %}
+  {%- if dl.linux_command %}
+  <p class="VPHeroDownloadLinuxLabel" data-vp-download-linux-label>{{ dl.linux_label | default: 'On Linux:' | escape }}</p>
+  <div class="VPHeroInstall">
+    {%- assign dl_words = dl.linux_command | strip | split: ' ' %}
+    <div class="VPHeroInstallLine">
+      <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span><span data-vp-hero-copy-text>{% for word in dl_words %}<span class="VPHeroInstallWord">{{ word | escape }}</span>{% unless forloop.last %}&#32;{% endunless %}{% endfor %}</span></code>
+      <button type="button" class="VPHeroInstallCopy" data-vp-hero-copy aria-label="Copy the Linux install command">Copy</button>
+    </div>
+  </div>
+  {%- endif %}
+  {%- if dl.other %}
+  <p class="VPHeroDownloadOther"><a {% include link_attrs.html href=dl.other.link %}>{{ dl.other.text | default: 'Other ways to install' | escape }}</a></p>
+  {%- endif %}
+</div>

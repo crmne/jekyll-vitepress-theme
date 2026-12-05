@@ -212,6 +212,7 @@ jekyll_vitepress:
 - `github_star.show_count`
 - `github_star.count` (optional): a star count to show when it can't be read. The build reads the count from GitHub once (set `GITHUB_TOKEN` in CI so GitHub's rate limit doesn't apply) and bakes it into the page; browsers update it when GitHub answers. If the build can't read it, a count kept in `_data/github.yml` (`stars: 11262`) is used. With none of these, the button reads "Star" with no number, never "Star ...". The reusable `publish-docs.yml` workflow passes `GITHUB_TOKEN` to the build.
 - `github_star.fetch_count` (defaults to `true`): `false` skips the build-time read. `JEKYLL_VITEPRESS_OFFLINE=1` skips it for one build.
+- The count the build found is `site.jekyll_vitepress_github_star_count` for custom heroes: `value` (11262), `exact` ("11,262") and `compact` ("11.3k"), or `nil` when there is none. Put it in the button's count element so the browser's live count replaces it.
 - `github_sponsor.enabled`
 - `github_sponsor.user` (GitHub Sponsors account name)
 - `github_sponsor.url` (optional custom sponsorship URL)
