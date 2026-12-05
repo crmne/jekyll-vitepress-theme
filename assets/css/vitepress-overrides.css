@@ -2569,17 +2569,26 @@ html.dark .only-light {
   flex-direction: column;
   align-items: stretch;
   gap: 12px;
-  padding: 14px 12px 14px 20px;
+  padding: 14px 12px;
 }
 
-/* Download for Mac and Download for Windows sit centred in the box. */
+/* Download for Mac and Download for Windows sit centred in the box, whose
+   sides match; command lines keep their wider left inset for the prompt. */
 .VPHeroDownloadPanel .VPHeroDownloadButton {
   align-self: center;
 }
 
+.VPHeroDownloadPanel > .VPHeroInstallLine {
+  padding-left: 8px;
+}
+
 @media (max-width: 480px) {
   .VPHeroDownloadPanel {
-    padding: 12px 10px 12px 14px;
+    padding: 12px 10px;
+  }
+
+  .VPHeroDownloadPanel > .VPHeroInstallLine {
+    padding-left: 4px;
   }
 }
 
