@@ -64,6 +64,9 @@ defaults:
       layout: default
 
 jekyll_vitepress:
+  nav_cta:
+    text: Get started
+    url: /getting-started/
   seo:
     page_type: Article
     software:

@@ -29,12 +29,12 @@
 .VPHome .VPHero .text { max-width: none; margin-left: auto; margin-right: auto; text-wrap: balance; }
 .VPHome .VPHero .tagline { max-width: 680px; margin-left: auto; margin-right: auto; text-wrap: balance; }
 .VPHome .VPHero .actions { justify-content: center; }
+@media (min-width: 481px) { .VPHome .VPHeroInstallCommand { font-size: 17px; } }
 
-.jvp-start {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  align-items: center;
+.jvp .jvp-start {
+  justify-content: center;
+  max-width: none;
+  margin: -16px auto 0;
   text-align: center;
 }
 
