@@ -20,26 +20,24 @@
   margin-right: auto;
 }
 
-/* Hero tweaks: the theme hero has no image now, so give the line room. */
-.VPHome .VPHero .main { max-width: 800px; }
-
-@media (min-width: 960px) {
-  .VPHome .VPHero .name,
-  .VPHome .VPHero .text { max-width: 800px; }
-  .VPHome .VPHero .tagline { max-width: 640px; }
-}
+/* Hero: centred like the other project sites, with a wide line. */
 .VPHome .VPHero { padding-bottom: 24px; }
+.VPHome .VPHero .container { justify-content: center; }
+.VPHome .VPHero .main { max-width: 1040px; width: 100%; margin: 0 auto; text-align: center; }
+.VPHome .VPHero .heading { align-items: center; }
+.VPHome .VPHero .name,
+.VPHome .VPHero .text { max-width: none; margin-left: auto; margin-right: auto; text-wrap: balance; }
+.VPHome .VPHero .tagline { max-width: 680px; margin-left: auto; margin-right: auto; text-wrap: balance; }
+.VPHome .VPHero .actions { justify-content: center; }
 
 .jvp-start {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
 }
 
-@media (min-width: 960px) {
-  .jvp-start { padding-left: 0; }
-}
 
 .jvp-install {
   display: flex;
@@ -268,6 +266,21 @@
 .jvp-site-num { margin-top: 8px; font-size: 14px; color: var(--vp-c-text-2); padding: 0 4px; }
 .jvp-site-num b { font-size: 18px; color: var(--vp-c-brand-1); font-variant-numeric: tabular-nums; }
 
+.jvp-more-sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+
+.jvp-more-sites span { margin-right: 4px; }
+.jvp-more-sites a { padding: 4px 10px; border: 1px solid var(--vp-c-divider); border-radius: 999px; color: var(--vp-c-text-1); text-decoration: none; transition: border-color 0.2s; }
+.jvp-more-sites a:hover { border-color: var(--vp-c-brand-1); }
+.jvp-more-sites small { margin-left: 4px; font-size: 12px; color: var(--vp-c-text-3); font-variant-numeric: tabular-nums; }
+
 /* Code section uses the theme's own doc styles for code blocks */
 .jvp-code.vp-doc { max-width: var(--jvp-max); }
 .jvp-code.vp-doc > * { max-width: 760px; }
@@ -300,11 +313,23 @@
 }
 
 .jvp-close h2 { margin-bottom: 4px; }
-.jvp-close .jvp-after { justify-content: center; }
+.jvp-close .jvp-after,
+.jvp-start .jvp-after { justify-content: center; }
 
 @media (max-width: 480px) {
   .jvp-install { width: 100%; padding-left: 14px; }
-  .jvp-install-cmd { font-size: 13px; white-space: normal; overflow-wrap: anywhere; }
+  .jvp-install-cmd { min-width: 0; font-size: 12px; white-space: nowrap; overflow-x: auto; text-align: left; }
+}
+
+/* Two showcase cards a row on phones, so the list doesn't run for screens. */
+@media (max-width: 639px) {
+  .jvp-sites { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .jvp-site { padding: 8px 8px 12px; }
+  .jvp-site img { margin-bottom: 8px; border-radius: 6px; }
+  .jvp-site-name { font-size: 14px; }
+  .jvp-site-what { font-size: 12px; line-height: 1.4; }
+  .jvp-site-num { margin-top: 4px; font-size: 12px; }
+  .jvp-site-num b { font-size: 15px; }
 }
 
 .jvp .jvp-install-cmd { background: none; padding: 0; border-radius: 0; }
