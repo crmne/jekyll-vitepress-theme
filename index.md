@@ -16,6 +16,7 @@ hero:
   text: Ruby Deserves Beautiful Documentation
   tagline: Add one gem and your Jekyll docs get the VitePress sidebar, search, outline and dark mode, and pages change without reloading the whole page.
   install: bundle add jekyll-vitepress-theme
+  note: '[Compare with VitePress](/vitepress-parity/) · [Read the story](https://paolino.me/ruby-deserves-beautiful-documentation/){:target="_blank" rel="noreferrer"}'
 ---
 
 {::nomarkdown}
