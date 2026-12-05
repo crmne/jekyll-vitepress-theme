@@ -210,6 +210,8 @@ jekyll_vitepress:
 - `github_star.repository` (`owner/repo`)
 - `github_star.text`
 - `github_star.show_count`
+- `github_star.count` (optional): a star count to show when it can't be read. The build reads the count from GitHub once (set `GITHUB_TOKEN` in CI so GitHub's rate limit doesn't apply) and bakes it into the page; browsers update it when GitHub answers. With neither, the button reads "Star" with no number, never "Star ...".
+- `github_star.fetch_count` (defaults to `true`): `false` skips the build-time read. `JEKYLL_VITEPRESS_OFFLINE=1` skips it for one build.
 - `github_sponsor.enabled`
 - `github_sponsor.user` (GitHub Sponsors account name)
 - `github_sponsor.url` (optional custom sponsorship URL)

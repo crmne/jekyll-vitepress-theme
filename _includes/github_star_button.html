@@ -32,6 +32,11 @@
     {% assign button_url = 'https://github.com/' | append: repository %}
   {% endif %}
 {% endunless %}
+{% assign baked_count = nil %}
+{% assign config_repository = config.repository | default: config.repo %}
+{% if show_count and repository == config_repository %}
+  {% assign baked_count = site.jekyll_vitepress_github_star_count.exact %}
+{% endif %}
 {% if button_enabled and repository and button_url %}
   {% if include.variant == 'hero' %}
     {% assign button_class = 'VPButton medium alt VPMetricButton VPMetricButtonGithub VPHeroStar' %}
@@ -41,6 +46,6 @@
   <a class="{{ button_class }}" href="{{ button_url }}" aria-label="Star {{ repository }} on GitHub" target="_blank" rel="noreferrer noopener" data-github-star-repo="{{ repository | escape }}" data-github-star-show-count="{{ show_count }}">
     <span class="VPMetricButtonIcon vpi-social-github" aria-hidden="true"></span>
     <span class="VPMetricButtonText">{{ button_text }}</span>
-    <span class="VPMetricButtonCount" data-vp-github-star-count aria-hidden="true"{% unless show_count %} hidden{% endunless %}>{% if show_count %}...{% endif %}</span>
+    <span class="VPMetricButtonCount" data-vp-github-star-count aria-hidden="true"{% unless baked_count %} hidden{% endunless %}>{{ baked_count }}</span>
   </a>
 {% endif %}

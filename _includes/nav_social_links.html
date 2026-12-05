@@ -17,7 +17,7 @@
       <a class="{{ social_star_link_class }}" href="{{ github_star_url }}" aria-label="Star {{ github_star_repository }} on GitHub" target="_blank" rel="noreferrer noopener" data-github-star-repo="{{ github_star_repository | escape }}" data-github-star-show-count="{{ github_star_show_count }}">
         <span class="VPNavBarStarIcon vpi-social-github" aria-hidden="true"></span>
         <span class="VPNavBarStarText">{{ github_star_text }}</span>
-        <span class="VPNavBarStarCount" aria-hidden="true"{% unless github_star_show_count %} hidden{% endunless %}>{% if github_star_show_count %}...{% endif %}</span>
+        {% assign github_star_baked_count = nil %}{% if github_star_show_count %}{% assign github_star_baked_count = site.jekyll_vitepress_github_star_count.compact %}{% endif %}<span class="VPNavBarStarCount" aria-hidden="true"{% unless github_star_baked_count %} hidden{% endunless %}>{{ github_star_baked_count }}</span>
       </a>
     </div>
   {% endif %}

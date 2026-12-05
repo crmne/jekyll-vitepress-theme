@@ -377,7 +377,7 @@
   var metricCacheTtlMs = 6 * 60 * 60 * 1000;
   var pendingMetricFetches = {};
 
-  function readCachedMetric(key) {
+  function readCachedMetric(key, allowStale) {
     if (!window.localStorage) {
       return null;
     }
@@ -393,7 +393,7 @@
         return null;
       }
 
-      if (Date.now() - entry.ts > metricCacheTtlMs) {
+      if (!allowStale && Date.now() - entry.ts > metricCacheTtlMs) {
         return null;
       }
 
@@ -428,12 +428,23 @@
           return value;
         })
         .catch(function () {
-          // Keep the button visible without count if API lookup fails.
-          return null;
+          // GitHub allows 60 anonymous calls an hour, so this fails often:
+          // show the last count this browser saw, however old, or none.
+          return readCachedMetric(key, true);
         });
     }
 
     return pendingMetricFetches[key];
+  }
+
+  // A count still showing the old "..." placeholder when the lookup gave
+  // nothing is hidden, so the button reads "Star" and never "Star ...".
+  function hidePendingCount(button, selector) {
+    var countElement = button && button.querySelector(selector);
+    if (countElement && /^\.\.\./.test(countElement.textContent.trim())) {
+      countElement.textContent = '';
+      countElement.hidden = true;
+    }
   }
 
   function loadGitHubStarCount(button) {
@@ -472,6 +483,8 @@
     }).then(function (stars) {
       if (stars !== null) {
         setGitHubStarCount(button, stars);
+      } else {
+        hidePendingCount(button, '.VPNavBarStarCount, .VPMetricButtonCount[data-vp-github-star-count]');
       }
     });
   }
@@ -535,6 +548,8 @@
     }).then(function (downloads) {
       if (downloads !== null) {
         setRubyGemsDownloads(button, downloads);
+      } else {
+        hidePendingCount(button, '.VPMetricButtonCount[data-vp-rubygems-downloads-count]');
       }
     });
   }

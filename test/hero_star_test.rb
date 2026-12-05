@@ -23,7 +23,8 @@ class HeroStarTest < Minitest::Test
       assert_includes swap, 'href="https://github.com/you/project"'
       assert_includes swap, 'data-github-star-repo="you/project"'
       assert_includes swap, 'data-github-star-show-count="true"'
-      assert_match(%r{<span class="VPMetricButtonCount" data-vp-github-star-count aria-hidden="true">\.\.\.</span>}, swap)
+      assert_match(%r{<span class="VPMetricButtonCount" data-vp-github-star-count aria-hidden="true" hidden></span>}, swap)
+      refute_includes swap, '...</span>'
     end
   end
 
@@ -32,6 +33,14 @@ class HeroStarTest < Minitest::Test
       fallback = pages.fetch('fallback')
       assert_includes fallback, HERO_STAR
       assert_equal 1, fallback.scan('<div class="action">').length
+    end
+  end
+
+  def test_star_count_known_at_build_time_is_rendered
+    build('count' => 4532) do |pages|
+      swap = pages.fetch('swap')
+      assert_match(%r{data-vp-github-star-count aria-hidden="true">4,532</span>}, swap)
+      assert_match(%r{<span class="VPNavBarStarCount" aria-hidden="true">4\.5k</span>}, swap)
     end
   end
 
