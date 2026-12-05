@@ -87,7 +87,8 @@ module Jekyll
         page_title = clean_text(page_config['title'] || item.data['title'] || site_title(site))
         plain_site_title = site_title(site)
         versioned_site_title = Versions.site_title(site, plain_site_title)
-        full_title = if page_title == plain_site_title
+        full_title = exact_title_for(page_config, page_title) ||
+                     if page_title == plain_site_title
                        versioned_site_title
                      else
                        full_title_for(page_title, versioned_site_title, config)
@@ -109,8 +110,9 @@ module Jekyll
           'page_title' => page_title,
           # Link previews show og:title rather than <title>, so outside the
           # stable docs they get the title that names the version.
-          'share_title' => Versions.stable?(site) ? page_title : full_title,
+          'share_title' => share_title_for(page_config, site, page_title, full_title),
           'description' => description,
+          'share_description' => share_description_for(page_config, description),
           'canonical_url' => canonical,
           'locale' => locale.tr('-', '_'),
           'language' => locale.tr('_', '-'),
@@ -128,6 +130,32 @@ module Jekyll
         }
         metadata['json_ld'] = json_ld_for(item, metadata, schema_type, publisher, config)
         metadata
+      end
+
+      # `seo.full_title: true` uses the page's title as the whole <title>;
+      # a string there is the whole <title> itself. Either way no site name
+      # is appended.
+      def exact_title_for(page_config, page_title)
+        value = page_config['full_title']
+        return page_title if value == true
+        return nil unless value.is_a?(String)
+
+        exact = clean_text(value)
+        exact.to_s.empty? ? nil : exact
+      end
+
+      # og:title and twitter:title: `seo.share_title` when set, otherwise the
+      # page title (on stable docs) or the full title naming the version.
+      def share_title_for(page_config, site, page_title, full_title)
+        explicit = clean_text(page_config['share_title'])
+        return explicit unless explicit.to_s.empty?
+
+        Versions.stable?(site) ? page_title : full_title
+      end
+
+      def share_description_for(page_config, description)
+        explicit = clean_text(page_config['share_description'])
+        explicit.to_s.empty? ? description : explicit
       end
 
       def full_title_for(page_title, title, config)

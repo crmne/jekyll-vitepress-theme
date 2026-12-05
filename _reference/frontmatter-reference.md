@@ -73,6 +73,8 @@ These keys can be set in any page's frontmatter to control theme behavior on a p
 - `alternates`: language variants, each with `lang` (or `hreflang`) and `url`.
 - `date_published`, `date_modified`, or `last_modified_at`: explicit structured-data dates. The sitemap's `lastmod` uses an explicit modification date, or else the last commit that touched the page's source file (build with the full Git history, `fetch-depth: 0` on GitHub Actions). It never uses build-time file timestamps, so a page Git cannot date has no `lastmod`.
 - `seo.title`, `seo.description`, `seo.canonical_url`, `seo.image`, `seo.author`, `seo.robots`, `seo.noindex`, `seo.nofollow`, `seo.type`, and `seo.alternates`: grouped forms of the page-level SEO overrides.
+- `seo.full_title`: `true` uses the page's title (`seo.title` or `title`) as the whole `<title>`, without the site name appended; a string is the whole `<title>` itself. Use it when the title already names the project, as a home page's often does.
+- `seo.share_title` and `seo.share_description`: what link previews show (`og:title`, `twitter:title`, `og:description`, `twitter:description`), when it should differ from the search title and description. They default to the page title and description.
 - `seo: false`: disables theme-owned metadata for the page, so a custom head integration can take over.
 - `sitemap: false`: omits the URL from `sitemap.xml` without changing its robots directive.
 - `llms: false`: excludes the page from both `llms.txt` and `llms-full.txt` without changing normal search indexing.

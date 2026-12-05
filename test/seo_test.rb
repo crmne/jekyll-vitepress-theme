@@ -171,4 +171,52 @@ class SeoTest < Minitest::Test
     names = metadata['verifications'].map { |entry| entry['name'] }
     assert_equal %w[google-site-verification msvalidate.01], names
   end
+
+  def test_full_title_true_keeps_the_page_title_whole
+    page = item(url: '/', data: { 'seo' => { 'title' => 'Example: docs for everything', 'full_title' => true } })
+
+    metadata = SEO.metadata_for(page)
+
+    assert_equal 'Example: docs for everything', metadata['title']
+    assert_equal 'Example: docs for everything', metadata['page_title']
+  end
+
+  def test_full_title_string_is_the_whole_title
+    page = item(data: { 'title' => 'Install', 'seo' => { 'full_title' => 'Install Example on Linux' } })
+
+    metadata = SEO.metadata_for(page)
+
+    assert_equal 'Install Example on Linux', metadata['title']
+    assert_equal 'Install', metadata['page_title']
+  end
+
+  def test_without_full_title_the_site_name_is_still_appended
+    page = item(data: { 'seo' => { 'title' => 'Example: docs' } })
+
+    assert_equal 'Example: docs | Example Docs', SEO.metadata_for(page)['title']
+  end
+
+  def test_share_title_and_description_override_link_previews_only
+    page = item(data: {
+                  'title' => 'Install',
+                  'description' => 'Search description.',
+                  'seo' => { 'share_title' => 'Example: install in a minute', 'share_description' => 'For previews.' }
+                })
+
+    metadata = SEO.metadata_for(page)
+
+    assert_equal 'Install | Example Docs', metadata['title']
+    assert_equal 'Search description.', metadata['description']
+    assert_equal 'Example: install in a minute', metadata['share_title']
+    assert_equal 'For previews.', metadata['share_description']
+  end
+
+  def test_share_fields_default_to_the_page_title_and_description
+    page = item(data: { 'title' => 'Install', 'description' => 'Search description.' })
+
+    metadata = SEO.metadata_for(page)
+
+    assert_equal 'Install', metadata['share_title']
+    assert_equal 'Search description.', metadata['share_description']
+  end
 end
