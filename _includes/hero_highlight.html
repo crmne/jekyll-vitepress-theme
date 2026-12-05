@@ -1,0 +1,18 @@
+{%- comment -%}
+  Hero text with highlighted parts: each ==part== becomes a
+  <mark class="VPHeroHighlight">. Text without a matched pair of == marks is
+  printed as given.
+{%- endcomment -%}
+{%- assign hl_text = include.text | append: '' -%}
+{%- assign hl_plain = hl_text | remove: '==' -%}
+{%- assign hl_marks = hl_text.size | minus: hl_plain.size | divided_by: 2 -%}
+{%- assign hl_odd = hl_marks | modulo: 2 -%}
+{%- if hl_marks == 0 or hl_odd == 1 -%}
+{{ include.text }}
+{%- else -%}
+{%- assign hl_parts = hl_text | split: '==' -%}
+{%- for hl_part in hl_parts -%}
+{%- assign hl_i = forloop.index0 | modulo: 2 -%}
+{%- if hl_i == 1 -%}<mark class="VPHeroHighlight">{{ hl_part }}</mark>{%- else -%}{{ hl_part }}{%- endif -%}
+{%- endfor -%}
+{%- endif -%}

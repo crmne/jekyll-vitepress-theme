@@ -2444,6 +2444,97 @@ html.dark .only-light {
   font-size: 13px;
 }
 
+/* Highlighted words in the hero's name, text or tagline, written
+   ==like this==. --vp-hero-highlight-color and --vp-hero-highlight-bg
+   recolour them. */
+.VPHero .VPHeroHighlight {
+  padding: 0 0.15em 0.04em;
+  background: var(--vp-hero-highlight-bg, var(--vp-c-brand-soft));
+  color: var(--vp-hero-highlight-color, var(--vp-c-brand-1));
+  -webkit-text-fill-color: currentcolor;
+  white-space: nowrap;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.VPHero .tagline .VPHeroHighlight {
+  padding: 0;
+  background: none;
+  font-style: italic;
+}
+
+/* hero.badges: one quiet line of small links under the Star and Sponsor
+   row, separated by dots. */
+.VPHeroBadges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--vp-hero-space-1);
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.VPHero.is-centered .VPHeroBadges {
+  justify-content: center;
+}
+
+.VPHeroBadges .VPHeroBadge,
+.VPHeroBadges .VPMetricButton {
+  display: inline-block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font: inherit;
+  white-space: nowrap;
+  text-decoration: none !important;
+}
+
+.VPHeroBadges a.VPHeroBadge:hover,
+.VPHeroBadges .VPMetricButton:hover {
+  border-color: transparent;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+.VPHeroBadges .VPHeroBadgeValue,
+.VPHeroBadges .VPMetricButtonCount {
+  color: inherit;
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.VPHeroBadges .VPMetricButtonIcon {
+  display: none;
+}
+
+/* The downloads link reads "Gem downloads" until its count arrives. */
+.VPHeroBadges .VPMetricButton:has(.VPMetricButtonCount[hidden]) .VPMetricButtonText[hidden] {
+  display: inline !important;
+}
+
+.VPHeroBadgeImage {
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.VPHeroBadgeImage img {
+  width: auto;
+}
+
+@media (max-width: 374px) {
+  .VPHeroBadgesDot {
+    display: none;
+  }
+}
+
 .VPHeroInstallPrompt {
   margin-right: 0.6em;
   color: var(--vp-c-text-3);

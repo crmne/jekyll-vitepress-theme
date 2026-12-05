@@ -1,0 +1,31 @@
+{%- comment -%}
+  hero.badges: one quiet line of small links under the hero's Star and
+  Sponsor row (and its note), separated by dots. Each is gem_downloads (the
+  jekyll_vitepress.gem_downloads link, with its live count), a text badge
+  { text, value, link, label }, or an image badge { image, link, alt,
+  height }.
+{%- endcomment -%}
+{%- assign hb_badges = include.badges -%}
+<div class="VPHeroBadges" aria-label="Project badges">
+  {%- for badge in hb_badges -%}
+  {%- unless forloop.first %}
+  <span class="VPHeroBadgesDot" aria-hidden="true">&middot;</span>
+  {%- endunless -%}
+  {%- if badge == 'gem_downloads' %}
+  {% include rubygems_downloads_button.html %}
+  {%- else -%}
+  {%- assign hb_link = badge.link | default: badge.url -%}
+  {%- assign hb_external = false -%}
+  {%- if hb_link contains '://' -%}{%- assign hb_external = true -%}{%- endif -%}
+  {%- capture hb_attrs -%}{% if hb_link %} href="{% if hb_external %}{{ hb_link | escape }}{% else %}{{ hb_link | relative_url }}{% endif %}"{% if hb_external %} target="_blank" rel="noreferrer noopener"{% endif %}{% endif %}{%- endcapture -%}
+  {%- assign hb_tag = 'span' -%}{%- if hb_link -%}{%- assign hb_tag = 'a' -%}{%- endif -%}
+  {%- if badge.image -%}
+  {%- assign hb_src = badge.image -%}
+  {%- unless hb_src contains '://' or hb_src contains 'data:' -%}{%- assign hb_src = hb_src | relative_url -%}{%- endunless %}
+  <{{ hb_tag }} class="VPHeroBadge VPHeroBadgeImage"{{ hb_attrs }}><img src="{{ hb_src | escape }}" alt="{{ badge.alt | escape }}" height="{{ badge.height | default: 20 }}"></{{ hb_tag }}>
+  {%- else %}
+  <{{ hb_tag }} class="VPHeroBadge"{{ hb_attrs }}{% if badge.label %} aria-label="{{ badge.label | escape }}{% if badge.value %}: {{ badge.value | escape }}{% endif %}"{% endif %}>{{ badge.text }}{% if badge.value %} <strong class="VPHeroBadgeValue">{{ badge.value }}</strong>{% endif %}</{{ hb_tag }}>
+  {%- endif -%}
+  {%- endif -%}
+  {%- endfor %}
+</div>

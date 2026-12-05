@@ -19,7 +19,7 @@
       to action and a quiet row with Star and Sponsor. Star and Sponsor
       actions are then dropped from hero.actions, so neither shows twice.
     {%- endcomment -%}
-    {% assign hero_install = home_hero.install %}
+    {% assign hero_install = home_hero.install %}{% if home_hero.install_next and site.vitepress_version.kind == 'next' %}{% assign hero_install = home_hero.install_next %}{% endif %}
     {% assign hero_download = home_hero.download %}
     {% assign hero_has_cta = false %}
     {% if hero_install or hero_download %}
@@ -65,16 +65,16 @@
           {% if home_hero.name or home_hero.text %}
             <h1 class="heading">
               {% if home_hero.name %}
-                <span class="name clip">{{ home_hero.name }}</span>
+                <span class="name clip">{% include hero_highlight.html text=home_hero.name %}</span>
               {% endif %}
               {% if home_hero.text %}
-                <span class="text">{{ home_hero.text }}</span>
+                <span class="text">{% include hero_highlight.html text=home_hero.text %}</span>
               {% endif %}
             </h1>
           {% endif %}
 
           {% if home_hero.tagline %}
-            <p class="tagline">{{ home_hero.tagline }}</p>
+            <p class="tagline">{% include hero_highlight.html text=home_hero.tagline %}</p>
           {% endif %}
 
           {% if home_hero.actions and home_hero.actions.size > 0 %}
@@ -159,7 +159,7 @@
           {% endif %}
 
           {% if hero_social_wanted %}
-            {% capture hero_social_buttons %}{% if hero_star_available %}{% include github_star_button.html %}{% endif %}{% include github_sponsor_button.html %}{% endcapture %}
+            {% capture hero_social_buttons %}{% if hero_star_available %}{% include github_star_button.html %}{% endif %}{% include github_sponsor_button.html text=home_hero.sponsor_text %}{% endcapture %}
             {% assign hero_social_buttons = hero_social_buttons | strip %}
             {% if hero_social_buttons != '' %}
               <div class="VPHeroSocial">{{ hero_social_buttons }}</div>
@@ -168,6 +168,8 @@
 
           {% if home_hero.note %}
             <p class="VPHeroNote">{{ home_hero.note | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+          {% endif %}{% if home_hero.badges and home_hero.badges.size > 0 %}
+            {% include hero_badges.html badges=home_hero.badges %}
           {% endif %}
         </div>
 
