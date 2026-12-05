@@ -229,9 +229,10 @@ module Jekyll
         }
       end
 
-      # Links such as a changelog, kept from the project's _data/versions.yml.
+      # Links such as a changelog, kept from the project's _data/versions.yml
+      # (or the versions.yml in its data_dir).
       def external_items
-        path = File.join(docs, '_data', 'versions.yml')
+        path = File.join(docs, site_config['data_dir'] || '_data', 'versions.yml')
         return [] unless File.file?(path)
 
         data = YAML.safe_load_file(path, permitted_classes: [Date, Time]) || {}

@@ -8,6 +8,7 @@ on:
       - '.github/workflows/publish-docs.yml'
       - '_**/**'
       - '_config.yml'
+      - 'docs/_config.yml'
       - 'assets/**'
       - 'exe/**'
       - 'lib/**'

@@ -6,6 +6,8 @@ on:
     paths:
       - "_**/**"
       - "_config.yml"
+      - "docs/_config.yml"
+      - "docs/_data/**"
       - "assets/**"
       - "lib/**"
       - "scripts/**"
