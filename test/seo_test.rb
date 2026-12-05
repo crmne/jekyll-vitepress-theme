@@ -283,4 +283,24 @@ class SeoTest < Minitest::Test
 
     assert_equal 'https://example.com/docs/icon-512.png', SEO.metadata_for(item(site: publisher_site))['image']['url']
   end
+
+  def test_software_application_fields_for_apps
+    app_site = build_site('jekyll_vitepress' => { 'seo' => { 'software' => {
+                            'type' => 'SoftwareApplication', 'category' => 'MultimediaApplication',
+                            'operating_system' => 'Linux, macOS, Windows', 'version' => '1.2.3',
+                            'download_url' => '/download/', 'screenshot' => ['/a.png', '/b.png'],
+                            'features' => %w[Fast Native], 'free' => true
+                          } } })
+    graph = JSON.parse(SEO.metadata_for(item(site: app_site, url: '/'))['json_ld']).fetch('@graph')
+    app = graph.find { |node| node['@type'] == 'SoftwareApplication' }
+
+    assert_equal 'MultimediaApplication', app['applicationCategory']
+    assert_equal 'Linux, macOS, Windows', app['operatingSystem']
+    assert_equal '1.2.3', app['softwareVersion']
+    assert_equal 'https://example.com/docs/download/', app['downloadUrl']
+    assert_equal ['https://example.com/docs/a.png', 'https://example.com/docs/b.png'], app['screenshot']
+    assert_equal %w[Fast Native], app['featureList']
+    assert app['isAccessibleForFree']
+    assert_equal({ '@type' => 'Offer', 'price' => 0, 'priceCurrency' => 'USD' }, app['offers'])
+  end
 end

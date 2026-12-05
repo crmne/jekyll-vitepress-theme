@@ -692,7 +692,24 @@ module Jekyll
         end
         node['author'] = person_reference(metadata['author']) if metadata['author']
         node['sameAs'] = Array(software['same_as']) if software['same_as']
+        add_application_fields(node, site, software)
         node.compact
+      end
+
+      # App fields: where to download it, what it looks like, what it does,
+      # and what it costs. `free: true` is a price of 0 and free access.
+      def add_application_fields(node, site, software)
+        download = absolute_url(site, software['download_url'])
+        node['downloadUrl'] = download if download
+        screenshots = Array(software['screenshot'] || software['screenshots']).filter_map { |url| absolute_url(site, url) }
+        node['screenshot'] = screenshots.one? ? screenshots.first : screenshots unless screenshots.empty?
+        features = Array(software['features'] || software['feature_list']).map(&:to_s).reject(&:empty?)
+        node['featureList'] = features unless features.empty?
+        node['isAccessibleForFree'] = true if software['free'] == true
+        price = software.fetch('price', software['free'] == true ? 0 : nil)
+        return if price.nil?
+
+        node['offers'] = { '@type' => 'Offer', 'price' => price, 'priceCurrency' => software['currency'] || 'USD' }
       end
 
       def hash_value(value)
