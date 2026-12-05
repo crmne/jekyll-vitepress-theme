@@ -122,6 +122,17 @@ class HeroStarTest < Minitest::Test
     end
   end
 
+  # A logo without a size keeps the theme's size: Liquid's logo.size would
+  # otherwise be the hash's key count (4px) or the path's length.
+  def test_hero_logo_without_a_size_keeps_the_default_size
+    build do |pages|
+      assert_includes pages.fetch('logo'), '<div class="hero-logo">'
+      assert_includes pages.fetch('logo'), 'width="80" height="80"'
+      assert_includes pages.fetch('logo_string'), '<div class="hero-logo">'
+      refute_includes pages.fetch('logo') + pages.fetch('logo_string'), '--vp-hero-logo-size'
+    end
+  end
+
   def test_sponsor_action_sits_after_the_star
     build({}, 'github_sponsor' => { 'user' => 'someone' }) do |pages|
       swap = pages.fetch('swap')
@@ -189,7 +200,9 @@ class HeroStarTest < Minitest::Test
         'install' => File.read(File.join(destination, 'install', 'index.html')),
         'install_lines' => File.read(File.join(destination, 'install-lines', 'index.html')),
         'download' => File.read(File.join(destination, 'download-hero', 'index.html')),
-        'download_version' => File.read(File.join(destination, 'download-version', 'index.html'))
+        'download_version' => File.read(File.join(destination, 'download-version', 'index.html')),
+        'logo' => File.read(File.join(destination, 'logo', 'index.html')),
+        'logo_string' => File.read(File.join(destination, 'logo-string', 'index.html'))
       })
     end
   end

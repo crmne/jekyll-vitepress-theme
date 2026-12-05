@@ -44,7 +44,15 @@
     {% elsif hero_has_cta and hero_image == nil and home_hero.align != 'left' %}
       {% assign hero_centered = true %}
     {% endif %}
-    {% assign hero_logo_size = home_hero.logo.size %}
+    {%- comment -%}
+      Liquid answers logo.size with the hash's key count or the string's
+      length when no size key is set, so read it only when it is there.
+    {%- endcomment -%}
+    {% assign hero_logo_size = nil %}
+    {% assign hero_logo_json = home_hero.logo | jsonify %}
+    {% if hero_logo_json contains '"size":' %}
+      {% assign hero_logo_size = home_hero.logo.size %}
+    {% endif %}
     <div class="VPHero{% if hero_image %} has-image{% endif %}{% if hero_centered %} is-centered{% endif %}{% if hero_has_cta %} has-cta{% endif %}">
       <div class="container">
         <div class="main">
