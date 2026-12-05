@@ -2500,16 +2500,22 @@ html.dark .only-light {
   }
 }
 
-/* The hero's install tabs for apps: Linux, macOS, Windows. The box keeps
-   one width, so switching tabs doesn't resize it. */
-.VPHeroDownloadTabs {
+/* The hero's install tabs for apps: Linux, macOS, Windows, as takt.now
+   draws them. One box: the tabs across its top edge, the command or the
+   download under them. The box keeps one width, so switching tabs doesn't
+   resize it. */
+.VPHeroInstall.VPHeroDownloadTabs {
+  gap: 0;
   width: min(640px, 100%);
+  padding: 0;
+  overflow: hidden;
 }
 
 .VPHeroDownloadTabList {
   display: flex;
-  gap: 4px;
-  margin: -2px 0 2px -8px;
+  gap: 6px;
+  padding: 10px 12px 0;
+  overflow-x: auto;
 }
 
 .VPHeroDownloadTabInput {
@@ -2519,14 +2525,14 @@ html.dark .only-light {
 }
 
 .VPHeroDownloadTab {
-  padding: 4px 10px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
   border-radius: 6px;
   color: var(--vp-c-text-2);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 20px;
+  font: 500 12px/1 var(--vp-font-family-mono);
+  white-space: nowrap;
   cursor: pointer;
-  transition: color 0.25s, background-color 0.25s;
+  transition: color 0.25s, border-color 0.25s, background-color 0.25s;
 }
 
 .VPHeroDownloadTab:hover {
@@ -2534,7 +2540,8 @@ html.dark .only-light {
 }
 
 .VPHeroDownloadTabInput:checked + .VPHeroDownloadTab {
-  background: var(--vp-c-default-soft);
+  border-color: var(--vp-c-divider);
+  background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
 }
 
@@ -2546,12 +2553,20 @@ html.dark .only-light {
 .VPHeroDownloadPanel {
   display: none;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+  align-items: stretch;
+  gap: 12px;
+  padding: 14px 12px 14px 20px;
 }
 
-.VPHeroDownloadPanel .VPHeroInstallLine {
-  align-self: stretch;
+/* Download for Mac and Download for Windows sit centred in the box. */
+.VPHeroDownloadPanel .VPHeroDownloadButton {
+  align-self: center;
+}
+
+@media (max-width: 480px) {
+  .VPHeroDownloadPanel {
+    padding: 12px 10px 12px 14px;
+  }
 }
 
 .VPHeroDownloadTabs:has(.VPHeroDownloadTabInput[value="linux"]:checked) .VPHeroDownloadPanel[data-os="linux"],
