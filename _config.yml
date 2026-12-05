@@ -146,6 +146,7 @@ plugins:
   - jekyll-redirect-from
 
 exclude:
+  - docs/research
   - _site
   - .jekyll-cache
   - vendor
