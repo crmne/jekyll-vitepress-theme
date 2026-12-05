@@ -394,7 +394,25 @@ module Jekyll
       #
       # With neither, it falls back to this theme's own version, which is only
       # ever right for the theme's own documentation.
+      SITE_VERSION_KEY = 'jekyll_vitepress_site_version'.freeze
+
       def apply(site)
+        label(site)
+        expose(site)
+      rescue StandardError => e
+        Jekyll.logger.warn('jekyll-vitepress-theme', "Version label resolution failed: #{e.message}")
+      end
+
+      # The site's own version, without a leading "v", for templates such as
+      # hero.download's {version}: jekyll_vitepress.version, else the
+      # version menu's current label.
+      def expose(site)
+        versions = site.data['versions']
+        current = versions['current'] || versions[:current] if versions.is_a?(Hash)
+        site.config[SITE_VERSION_KEY] = site_version(site) || (current && normalize(current))
+      end
+
+      def label(site)
         versions = site.data['versions']
         return unless versions.is_a?(Hash)
 
@@ -409,8 +427,6 @@ module Jekyll
         return unless auto_value?(current_value)
 
         versions['current'] = "v#{site_version(site) || Jekyll::VitePressTheme::VERSION}"
-      rescue StandardError => e
-        Jekyll.logger.warn('jekyll-vitepress-theme', "Version label resolution failed: #{e.message}")
       end
 
       def site_version(site)

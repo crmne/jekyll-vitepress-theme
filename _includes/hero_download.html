@@ -5,12 +5,23 @@
   download button and, if set, a Homebrew or winget line with Copy.
 
   download.linux_command, download.macos (URL), download.macos_command,
-  download.windows (URL), download.windows_arm (URL), download.windows_command.
-  The tabs are radio buttons, so they work without JavaScript; the script
-  only picks the visitor's system.
+  download.macos_label, download.windows (URL), download.windows_arm (URL),
+  download.windows_command, download.windows_label. "{version}" in any of
+  them becomes download.version, or else the site's own version
+  (jekyll_vitepress.version, or the version menu's current label), without
+  a leading "v". The tabs are radio buttons, so they work without
+  JavaScript; the script only picks the visitor's system.
+
+  Outside the hero, include hero_download.html with download= (for
+  example page.download) and id=, a different id for each block on a page.
 {%- endcomment -%}
 {%- assign dl = include.download -%}
 {%- assign dl_id = 'vp-dl-' | append: page.url | slugify -%}
+{%- if include.id -%}{%- assign dl_id = include.id -%}{%- endif -%}
+{%- assign dl_version = dl.version | default: site.jekyll_vitepress_site_version | append: '' -%}
+{%- assign dl_v = dl_version | slice: 0 -%}
+{%- if dl_v == 'v' or dl_v == 'V' -%}{%- assign dl_version = dl_version | slice: 1, dl_version.size -%}{%- endif -%}
+{%- assign dl_linux_command = dl.linux_command | replace: '{version}', dl_version -%}
 {%- assign dl_systems = '' | split: '' -%}
 {%- if dl.linux_command -%}{%- assign dl_systems = dl_systems | push: 'linux' -%}{%- endif -%}
 {%- if dl.macos or dl.macos_command -%}{%- assign dl_systems = dl_systems | push: 'macos' -%}{%- endif -%}
@@ -28,17 +39,21 @@
   <div class="VPHeroDownloadPanel" data-os="{{ os }}">
     {%- if os == 'linux' %}
     <div class="VPHeroInstallLine">
-      <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span>{% include hero_install_command.html command=dl.linux_command %}</code>
+      <code class="VPHeroInstallCommand"><span class="VPHeroInstallPrompt" aria-hidden="true">$</span>{% include hero_install_command.html command=dl_linux_command %}</code>
       <button type="button" class="VPHeroInstallCopy" data-vp-hero-copy aria-label="Copy the Linux install command">Copy</button>
     </div>
     {%- else %}
     {%- if os == 'macos' -%}
-      {%- assign os_url = dl.macos -%}{%- assign os_command = dl.macos_command -%}{%- assign os_text = 'Download for Mac' -%}
+      {%- assign os_url = dl.macos -%}{%- assign os_command = dl.macos_command -%}{%- assign os_text = dl.macos_label | default: 'Download for Mac' -%}
     {%- else -%}
-      {%- assign os_url = dl.windows -%}{%- assign os_command = dl.windows_command -%}{%- assign os_text = 'Download for Windows' -%}
+      {%- assign os_url = dl.windows -%}{%- assign os_command = dl.windows_command -%}{%- assign os_text = dl.windows_label | default: 'Download for Windows' -%}
     {%- endif -%}
+    {%- if os_url -%}{%- assign os_url = os_url | replace: '{version}', dl_version -%}{%- endif -%}
+    {%- if os_command -%}{%- assign os_command = os_command | replace: '{version}', dl_version -%}{%- endif -%}
+    {%- assign os_text = os_text | replace: '{version}', dl_version -%}
+    {%- assign os_arm = dl.windows_arm | replace: '{version}', dl_version -%}
     {%- if os_url %}
-    <a class="VPButton medium brand VPHeroDownloadButton" href="{{ os_url | escape }}"{% if os == 'windows' and dl.windows_arm %} data-arm-href="{{ dl.windows_arm | escape }}"{% endif %}>{{ os_text }}</a>
+    <a class="VPButton medium brand VPHeroDownloadButton" href="{{ os_url | escape }}"{% if os == 'windows' and dl.windows_arm %} data-arm-href="{{ os_arm | escape }}"{% endif %}>{{ os_text }}</a>
     {%- endif %}
     {%- if os_command %}
     <div class="VPHeroInstallLine">

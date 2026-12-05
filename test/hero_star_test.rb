@@ -108,6 +108,19 @@ class HeroStarTest < Minitest::Test
     end
   end
 
+  def test_download_fills_in_the_version_and_works_outside_the_hero
+    build({}, 'version' => { 'value' => 'v3.0.0' }) do |pages|
+      page = pages.fetch('download_version')
+      assert_includes page, 'href="https://example.test/download/v2.1.0/app-v2.1.0.dmg">Download 2.1.0 for Mac</a>'
+      assert_includes page, 'href="https://example.test/download/v2.1.0/app-v2.1.0-x64.msi" ' \
+                            'data-arm-href="https://example.test/download/v2.1.0/app-v2.1.0-arm64.msi">'
+      assert_includes page, '<span class="VPHeroInstallSegment">2.1.0/</span>'
+      assert_includes page, 'id="closing-download-macos"'
+      assert_includes page, 'href="https://example.test/download/v3.0.0/app-v3.0.0.dmg">Download for Mac</a>'
+      refute_includes page, '{version}'
+    end
+  end
+
   def test_sponsor_action_sits_after_the_star
     build({}, 'github_sponsor' => { 'user' => 'someone' }) do |pages|
       swap = pages.fetch('swap')
@@ -174,7 +187,8 @@ class HeroStarTest < Minitest::Test
         'fallback' => File.read(File.join(destination, 'fallback', 'index.html')),
         'install' => File.read(File.join(destination, 'install', 'index.html')),
         'install_lines' => File.read(File.join(destination, 'install-lines', 'index.html')),
-        'download' => File.read(File.join(destination, 'download-hero', 'index.html'))
+        'download' => File.read(File.join(destination, 'download-hero', 'index.html')),
+        'download_version' => File.read(File.join(destination, 'download-version', 'index.html'))
       })
     end
   end
