@@ -2529,9 +2529,22 @@ html.dark .only-light {
   width: auto;
 }
 
+.VPHeroBadges a.VPHeroBadge:focus-visible,
+.VPHeroBadges .VPMetricButton:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+}
+
+/* On the narrowest phones the dots go and the last link takes a line of
+   its own, so the line breaks between links, never inside one. */
 @media (max-width: 374px) {
   .VPHeroBadgesDot {
     display: none;
+  }
+
+  .VPHeroBadges > :last-child {
+    flex-basis: 100%;
+    text-align: center;
   }
 }
 
