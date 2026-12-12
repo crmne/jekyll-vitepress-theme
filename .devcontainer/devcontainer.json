@@ -1,0 +1,4 @@
+{
+  "name": "jekyll-vitepress-theme",
+  "build": { "dockerfile": "Dockerfile" }
+}
