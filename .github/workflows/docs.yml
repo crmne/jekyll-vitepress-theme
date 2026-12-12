@@ -37,3 +37,4 @@ jobs:
     uses: ./.github/workflows/publish-docs.yml
     with:
       docs-directory: .
+      apt-packages: libvips42
