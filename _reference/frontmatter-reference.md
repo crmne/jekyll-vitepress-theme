@@ -113,6 +113,7 @@ These keys can be set in any page's frontmatter to control theme behavior on a p
 - `seo: false`: disables theme-owned metadata for the page, so a custom head integration can take over.
 - `sitemap: false`: omits the URL from `sitemap.xml` without changing its robots directive.
 - `llms: false`: excludes the page from both `llms.txt` and `llms-full.txt` without changing normal search indexing.
+- `llms_area`: the `llms.areas` id this page belongs to, or `false` to keep it out of the area files while `llms.txt` still links it.
 - `social_card`: `false` for no generated social card (the page uses `seo.image` instead), or `title`, `description` and `label` to change what its card shows.
 - `nav_order`: controls sort order within sidebar groups. Lower numbers appear first.
 - `parent`: nests the page under another page in the same collection, matched by title.

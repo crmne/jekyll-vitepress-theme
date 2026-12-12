@@ -189,6 +189,12 @@ Redirects, `404` pages, `noindex` pages, and pages canonicalized to another URL 
 - `llms.full` (defaults to `true`; set to `false` to omit `llms-full.txt`)
 - `llms.title` and `llms.description` (default to the site values)
 - `llms.details` (optional introductory Markdown without headings)
+- `llms.intro` (optional Markdown placed right after the title, or the path of a file that holds it, such as `_includes/llms_intro.md`; Liquid in it is rendered, so it can name the release or show a quick reference with headings)
+- `llms.markdown_links` (defaults to `false`; `true` links each page's Markdown copy, `/guide.md`, instead of its HTML, for agents that read Markdown best)
+- `llms.areas` (optional; splits the full text into one `llms-<id>.txt` file per area, each listed in `llms.txt`, so an agent can read one area at a time. Give a list, or the name of a data file that holds it)
+- `llms.inline_limit` (defaults to `100000`; a page longer than this many characters is linked from its area file instead of copied in)
+
+Each area has an `id`, a `title`, a `description`, and the pages it holds: `pages` lists file names and `collections` lists collections. A page goes to the area its `llms_area` frontmatter names, else to the first area that lists it, else to the last area. The home page and pages with `llms_area: false`, such as a long catalogue, stay out of the area files but keep their link in `llms.txt`.
 
 ```yaml
 jekyll_vitepress:
@@ -197,6 +203,17 @@ jekyll_vitepress:
     full: true
     details: >-
       Start with the installation and API reference sections.
+    intro: _includes/llms_intro.md
+    markdown_links: true
+    areas:
+      - id: guides
+        title: Guides
+        description: Installation, configuration and everyday use.
+        collections: [guides]
+      - id: reference
+        title: Reference
+        description: Every option and command.
+        collections: [reference]
 ```
 {: data-title="_config.yml"}
 

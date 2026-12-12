@@ -31,8 +31,13 @@ module Jekyll
         groups = content_groups(site)
         return if groups.empty?
 
+        areas = areas_for(site, config, groups)
         unless SEO.custom_output?(site, 'llms.txt')
-          site.pages << GeneratedPage.new(site, 'llms.txt', render_index(site, config, groups))
+          site.pages << GeneratedPage.new(site, 'llms.txt', render_index(site, config, groups, areas))
+        end
+        areas.each do |area|
+          name = "llms-#{area['id']}.txt"
+          site.pages << GeneratedPage.new(site, name, render_area(site, config, area)) unless SEO.custom_output?(site, name)
         end
 
         return unless full_text?(config) && !SEO.custom_output?(site, 'llms-full.txt')
@@ -94,12 +99,25 @@ module Jekyll
         canonical.to_s.empty? || self_url.to_s.empty? || canonical == self_url
       end
 
-      def render_index(site, config, groups)
+      def render_index(site, config, groups, areas = [])
         lines = header_lines(site, config)
+        intro = render_intro(site, config)
+        lines.push(intro, '') if intro
         details = config['details'].to_s.strip
         lines.push(details, '') unless details.empty?
 
-        if full_text?(config)
+        if areas.any?
+          lines.push('## Documentation by Area', '')
+          areas.each do |area|
+            entry = "- [#{link_label(area['title'])}](#{site_url(site, "/llms-#{area['id']}.txt")})"
+            entry += ": #{SEO.clean_text(area['description'])}" if SEO.clean_text(area['description'])
+            lines << entry
+          end
+          if full_text?(config)
+            lines << "- [Complete documentation](#{site_url(site, '/llms-full.txt')}): Every page in one file."
+          end
+          lines << ''
+        elsif full_text?(config)
           lines << '## Full Documentation'
           lines << ''
           lines << "- [Complete documentation](#{site_url(site, '/llms-full.txt')}): All canonical pages in one Markdown document."
@@ -111,7 +129,7 @@ module Jekyll
           lines << ''
           group[:items].each do |item|
             title = link_label(item_title(item))
-            entry = "- [#{title}](#{canonical_url(item)})"
+            entry = "- [#{title}](#{link_url(item, config)})"
             description = item_description(item)
             entry += ": #{description}" if description
             lines << entry
@@ -139,6 +157,74 @@ module Jekyll
           content = item_description(item).to_s if content.empty?
           lines << content
           lines << ''
+        end
+
+        "#{lines.join("\n").rstrip}\n"
+      end
+
+      # The text after the title: `intro` is Markdown, or the path of a file
+      # in the site that holds it, such as _includes/llms_intro.md. Liquid in
+      # it is rendered, so it can name the release it describes.
+      def render_intro(site, config)
+        value = config['intro'].to_s
+        return if value.strip.empty?
+
+        path = File.join(site.source, value.delete_prefix('/'))
+        value = File.read(path) if !value.include?("\n") && File.file?(path)
+        text = Liquid::Template.parse(value).render!(site.site_payload).strip
+        text.empty? ? nil : text
+      end
+
+      # A page's link in llms.txt: its Markdown copy when `markdown_links` is
+      # on and the page has one, else its address.
+      def link_url(item, config)
+        canonical = canonical_url(item)
+        return canonical unless config['markdown_links'] == true && CopyPage.enabled?(item)
+
+        item.url == '/' ? "#{canonical.delete_suffix('/')}/index.md" : "#{canonical.delete_suffix('/').delete_suffix('.html')}.md"
+      end
+
+      # `areas` splits the full text into one file per area, small enough to
+      # read in one go. A page belongs to the area its `llms_area` names, else
+      # to the first area that lists its file name in `pages` or its
+      # collection in `collections`, else to the last area. The home page and
+      # pages with `llms_area: false` stay out of the area files.
+      def areas_for(site, config, groups)
+        raw = config['areas']
+        raw = site.data[raw] if raw.is_a?(String)
+        areas = Array(raw).select { |area| area.is_a?(Hash) && area['id'] && area['title'] }
+                          .map { |area| area.merge('items' => []) }
+        return [] if areas.empty?
+
+        groups.flat_map { |group| group[:items] }.each do |item|
+          choice = item.data['llms_area']
+          next if item.url == '/' || choice == false
+
+          area = areas.find { |candidate| candidate['id'].to_s == choice.to_s } if choice
+          area ||= areas.find { |candidate| area_member?(candidate, item) } || areas.last
+          area['items'] << item
+        end
+        areas.reject { |area| area['items'].empty? }
+      end
+
+      def area_member?(area, item)
+        name = File.basename(item.path.to_s, '.*')
+        Array(area['pages']).map(&:to_s).include?(name) ||
+          Array(area['collections']).map(&:to_s).include?(collection_label(item).to_s)
+      end
+
+      def render_area(site, config, area)
+        title = config['title'] || SEO.site_title(site) || 'Documentation'
+        limit = Integer(config.fetch('inline_limit', 100_000))
+        lines = ["# #{plain_heading(title)}: #{plain_heading(area['title'])}", '']
+        lines.push("> #{SEO.clean_text(area['description'])}", '') if SEO.clean_text(area['description'])
+
+        area['items'].each do |item|
+          lines.push('---', '', "# #{plain_heading(item_title(item))}", '', "Canonical URL: #{canonical_url(item)}", '')
+          content = strip_leading_title(raw_markdown(item, site))
+          content = item_description(item).to_s if content.empty?
+          content = "This page is too long to include here. Read it at #{link_url(item, config)}." if content.size > limit
+          lines.push(content, '')
         end
 
         "#{lines.join("\n").rstrip}\n"
