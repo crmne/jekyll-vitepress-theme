@@ -41,6 +41,11 @@ jobs:
           ruby-version: ${{ inputs.ruby-version }}
           bundler-cache: ${{ inputs.bundler-cache }}
 
+      - name: Install libvips for the social card tests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libvips42
+
       - name: Install Ruby dependencies
         if: ${{ !inputs.bundler-cache }}
         run: bundle install

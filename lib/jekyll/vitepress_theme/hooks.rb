@@ -586,6 +586,7 @@ Jekyll::Hooks.register :site, :post_read do |site|
   Jekyll::VitePressTheme::RougeStyles.apply(site)
   Jekyll::VitePressTheme::Sidebar.apply(site)
   Jekyll::VitePressTheme::SearchIndex.apply(site)
+  Jekyll::VitePressTheme::SocialCards.apply(site)
   Jekyll::VitePressTheme::SEO.apply(site)
   Jekyll::VitePressTheme::LLMS.apply(site)
 end

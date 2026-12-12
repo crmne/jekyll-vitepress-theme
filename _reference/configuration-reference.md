@@ -148,6 +148,34 @@ jekyll_vitepress:
 
 The theme also understands the standard Jekyll `twitter`, `facebook`, `webmaster_verifications`, `author`, `locale`, and `logo` keys. A source `sitemap.xml` or `robots.txt` takes precedence over generated output. `seo: false` in page frontmatter disables all theme metadata for that page, which is useful when a custom head include owns it instead.
 
+### Social Cards
+
+`seo.social_cards` draws a 1200×630 link preview image for every page that has a title and no image of its own. Each card shows the page title, its description, the sidebar group it sits in, its address and your logo, in your site's colours. A page's own `image` (or `seo.image`) still wins, and `social_card: false` in a page's frontmatter skips it. A page can also give its card a `social_card.title`, `description` or `label` (`false` for none); otherwise the card uses the page's `seo.share_description`, then its `description`. Cards are written to `/assets/images/social/` and cached in `.jekyll-cache/social-cards/`, so a build only draws the cards whose content changed.
+
+Drawing needs libvips and the `ruby-vips` gem: add `gem "ruby-vips"` to your Gemfile and install libvips (`apt-get install libvips42`, `brew install vips`). Without them the build warns and uses `seo.image` as before.
+
+- `seo.social_cards: true` turns them on with the defaults
+- `logo` (defaults to `branding.logo.light`, then `branding.logo.default`, then `logo`; SVG or PNG; `false` for none) and `logo_height` (defaults to `60`)
+- `home_title`: the home page card's headline instead of its title. Wrap words in `==` to highlight them, and start a new line with a line break.
+- `colors`: `background`, `grid`, `title`, `heading`, `text`, `muted`, `label`, `highlight`, `bar_start`, `bar_end`, as hex. They default to your `tokens.light` colours (`--vp-c-bg`, `--vp-c-divider`, `--vp-c-brand-1`, `--vp-c-text-1`, and so on), then to VitePress's.
+- `fonts`: `title`, `headline`, `text`, `label` and `code`, each a `name` and, for a font that isn't installed, the `file` it comes from. The defaults are Inter, which the theme ships, and the system monospace for the address.
+- `output` (defaults to `assets/images/social`)
+
+```yaml
+jekyll_vitepress:
+  seo:
+    social_cards:
+      home_title: "The\n==Ruby AI framework=="
+      colors:
+        bar_start: "#e24a2f"
+        bar_end: "#9f1406"
+      fonts:
+        title:
+          name: Lora SemiBold
+          file: assets/fonts/Lora-SemiBold.ttf
+```
+{: data-title="_config.yml"}
+
 ### LLM Discovery
 
 The theme generates two AI-readable files without an additional plugin:

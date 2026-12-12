@@ -40,6 +40,8 @@ jekyll_vitepress:
 ```
 {: data-title="_config.yml"}
 
+To give every page its own preview instead of one shared image, turn on generated social cards with `seo.social_cards: true`. The theme then draws a card per page with its title, description, section and your logo, in your colours, and `seo.image` stays the fallback for pages it can't draw. See [Social Cards]({% link _reference/configuration-reference.md %}#social-cards) for the settings.
+
 Use an absolute production `url` without a trailing slash or `baseurl`. If you deploy to `https://example.com/docs/`, configure `url: https://example.com` and `baseurl: /docs`.
 
 Write a specific `description` for every important page. The site description is a safe fallback, but unique summaries give search engines and link previews a more useful explanation of each result.
