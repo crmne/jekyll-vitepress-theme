@@ -107,12 +107,7 @@
         {% if show_global_footer %}
           <footer class="VPFooter{% if has_sidebar %} has-sidebar{% endif %}">
             <div class="container">
-              {% if theme_footer.message %}
-                <p class="message">{{ theme_footer.message }}</p>
-              {% endif %}
-              {% if theme_footer.copyright %}
-                <p class="copyright">{{ theme_footer.copyright }}</p>
-              {% endif %}
+              {% include footer_content.html footer=theme_footer %}
             </div>
           </footer>
         {% endif %}

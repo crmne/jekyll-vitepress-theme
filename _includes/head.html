@@ -6,7 +6,17 @@
   {% assign theme = site.jekyll_vitepress %}
   {% assign branding = theme.branding %}
   {% assign logo = branding.logo %}
+  {% assign favicon = branding.favicon %}
+  {% if favicon %}
+    {% if favicon.png %}{% assign favicon_png = favicon.png.path | default: favicon.png %}<link rel="icon" type="image/png" href="{{ favicon_png | relative_url }}"{% if favicon.png.sizes %} sizes="{{ favicon.png.sizes }}"{% endif %}>{% endif %}
+    {% if favicon.svg %}<link rel="icon" type="image/svg+xml" href="{{ favicon.svg | relative_url }}">{% endif %}
+    {% if favicon.ico %}<link rel="shortcut icon" href="{{ favicon.ico | relative_url }}">{% endif %}
+    {% if favicon.apple_touch_icon %}<link rel="apple-touch-icon" sizes="180x180" href="{{ favicon.apple_touch_icon | relative_url }}">{% endif %}
+    {% if favicon.app_title %}<meta name="apple-mobile-web-app-title" content="{{ favicon.app_title | escape }}">{% endif %}
+    {% if favicon.manifest %}<link rel="manifest" href="{{ favicon.manifest | relative_url }}">{% endif %}
+  {% else %}
   <link rel="icon" href="{{ logo.default | default: logo.light | default: '/assets/images/theme/vitepress-logo-mini.svg' | relative_url }}">
+  {% endif %}
 
   {% assign typography = theme.typography %}
   {% assign google_fonts_url = typography.google_fonts_url %}
@@ -49,12 +59,23 @@
   <link rel="stylesheet" href="{{ '/assets/css/vp-icons.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/vitepress-overrides.css' | relative_url }}">
 
+  {% if typography.fonts %}
+    {% for font in typography.fonts %}
+      {% if font.preload %}<link rel="preload" href="{{ font.src | relative_url }}" as="font" type="font/woff2" crossorigin>{% endif %}
+    {% endfor %}
+    <style id="vp-fonts">
+      {% for font in typography.fonts %}@font-face { font-family: "{{ font.family }}"; src: url("{{ font.src | relative_url }}") format("{{ font.format | default: 'woff2' }}"); font-weight: {{ font.weight | default: 400 }}; font-style: {{ font.style | default: 'normal' }}; font-display: swap; }
+      {% endfor %}
+    </style>
+  {% endif %}
+
   {% assign body_font_family = typography.body_font_family %}
   {% assign code_font_family = typography.code_font_family %}
+  {% assign heading_font_family = typography.heading_font_family %}
   {% assign token_vars_light = theme.tokens.light %}
   {% assign token_vars_dark = theme.tokens.dark %}
   {% assign has_theme_var_overrides = false %}
-  {% if body_font_family or code_font_family %}
+  {% if body_font_family or code_font_family or heading_font_family %}
     {% assign has_theme_var_overrides = true %}
   {% endif %}
   {% if token_vars_light and token_vars_light.size > 0 %}
@@ -68,6 +89,7 @@
       :root {
         {% if body_font_family %}--vp-font-family-base: {{ body_font_family }};{% endif %}
         {% if code_font_family %}--vp-font-family-mono: {{ code_font_family }};{% endif %}
+        {% if heading_font_family %}--vp-font-family-heading: {{ heading_font_family }};{% endif %}
         {% if token_vars_light %}
           {% for pair in token_vars_light %}
             {% assign css_var_name = pair[0] | strip %}
@@ -99,6 +121,33 @@
     <style id="vp-rouge-theme">
 {{ rouge_css }}
     </style>
+  {% endif %}
+
+  {% assign no_files = '' | split: '' %}
+  {% assign site_stylesheets = theme.stylesheets | default: no_files %}
+  {% assign page_stylesheets = page.stylesheets | default: no_files %}
+  {% assign stylesheets = site_stylesheets | concat: page_stylesheets %}
+  {% for sheet in stylesheets %}
+    <link rel="stylesheet" href="{% if sheet contains '://' %}{{ sheet }}{% else %}{{ sheet | relative_url }}{% endif %}">
+  {% endfor %}
+  {% assign site_scripts = theme.scripts | default: no_files %}
+  {% assign page_scripts = page.scripts | default: no_files %}
+  {% assign scripts = site_scripts | concat: page_scripts %}
+  {% for script in scripts %}
+    <script defer src="{% if script contains '://' %}{{ script }}{% else %}{{ script | relative_url }}{% endif %}"></script>
+  {% endfor %}
+  {% if page.turbo == false %}
+    <meta name="turbo-visit-control" content="reload">
+  {% endif %}
+
+  {% assign analytics = theme.analytics %}
+  {% if analytics.plausible %}
+    <script async src="{{ analytics.plausible }}"></script>
+    <script>
+      window.plausible = window.plausible || function() { (plausible.q = plausible.q || []).push(arguments) };
+      plausible.init = plausible.init || function(options) { plausible.o = options || {} };
+      plausible.init();
+    </script>
   {% endif %}
 
   {% include jekyll_vitepress/head_end.html %}

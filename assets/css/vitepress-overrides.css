@@ -659,6 +659,21 @@ body.vp-search-open {
   color: var(--vp-c-text-2);
 }
 
+/* The brand links of footer.brands, and "Docs built with" of footer.built_with. */
+.VPFooter .footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.VPFooter .footer-brand-logo {
+  display: block;
+  width: auto;
+  height: var(--footer-brand-logo-height, 32px);
+}
+
 .VPFooter .footer-brand-links {
   display: inline-flex;
   align-items: center;
@@ -668,6 +683,7 @@ body.vp-search-open {
   margin-left: 10px;
 }
 
+/* Footers written as HTML before footer.brands existed. */
 .VPFooter .footer-chatwithwork-link,
 .VPFooter .footer-rubyllm-link {
   display: inline-flex;
@@ -2700,4 +2716,13 @@ html.dark .only-light {
 .VPHeroDownloadTabs:has(.VPHeroDownloadTabInput[value="macos"]:checked) .VPHeroDownloadPanel[data-os="macos"],
 .VPHeroDownloadTabs:has(.VPHeroDownloadTabInput[value="windows"]:checked) .VPHeroDownloadPanel[data-os="windows"] {
   display: flex;
+}
+
+/* typography.heading_font_family, which sets it on :root and so wins. */
+html {
+  --vp-font-family-heading: var(--vp-font-family-base);
+}
+
+.vp-doc :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--vp-font-family-heading);
 }

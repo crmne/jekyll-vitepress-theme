@@ -61,11 +61,28 @@ jekyll_vitepress:
 ```
 {: data-title="_config.yml"}
 
+The browser tab uses the logo unless you give `branding.favicon`, the full set of icons: `svg`, `png` (a path, or `path` and `sizes`), `ico`, `apple_touch_icon`, `manifest` and `app_title` (the name iOS shows under a saved icon).
+
+```yaml
+jekyll_vitepress:
+  branding:
+    favicon:
+      svg: /assets/images/logo.svg
+      png: { path: /assets/images/favicon-96x96.png, sizes: 96x96 }
+      ico: /assets/images/favicon.ico
+      apple_touch_icon: /assets/images/apple-touch-icon.png
+      manifest: /assets/images/site.webmanifest
+      app_title: My Project
+```
+{: data-title="_config.yml"}
+
 ### Typography and Tokens
 
 - `typography.body_font_family`
 - `typography.code_font_family`
+- `typography.heading_font_family` (defaults to the body font; used for the headings of every page)
 - `typography.google_fonts_url` (unset: the bundled Inter, served with the site and preloaded; a URL: that Google Fonts stylesheet; `false`: no web font)
+- `typography.fonts`: fonts you serve yourself. Each has a `family`, a `src`, a `weight` (a number, or a range such as `400 700` for a variable font), and optionally `style`, `format` (defaults to `woff2`) and `preload: true` for the fonts the first screen needs. The theme writes their `@font-face` rules.
 - `tokens.light`
 - `tokens.dark`
 
@@ -74,6 +91,10 @@ jekyll_vitepress:
   typography:
     body_font_family: "'Inter', ui-sans-serif, system-ui, sans-serif"
     code_font_family: "'JetBrains Mono', ui-monospace, monospace"
+    heading_font_family: "'Space Grotesk', 'Inter', sans-serif"
+    fonts:
+      - { family: Space Grotesk, src: /assets/fonts/space-grotesk-latin.woff2, weight: 500 700, preload: true }
+      - { family: JetBrains Mono, src: /assets/fonts/jetbrains-mono-latin.woff2, weight: 100 800 }
   tokens:
     light:
       --vp-c-brand-1: "#3451b2"
@@ -219,12 +240,41 @@ jekyll_vitepress:
 
 `llms.txt` is an emerging convention intended to help agents find authoritative documentation at inference time; it is not a search-ranking control or a replacement for `robots.txt` and `sitemap.xml`.
 
+### Stylesheets, Scripts and Analytics
+
+- `stylesheets`: stylesheets every page loads after the theme's, as paths in your site or full URLs
+- `scripts`: scripts every page loads, deferred
+- `analytics.plausible`: the address of your [Plausible](https://plausible.io) script, which the theme loads and starts on every page
+
+A page loads its own with `stylesheets` and `scripts` in its frontmatter, so a home page or a catalogue brings its styles only where they're used. A page whose scripts must run on a fresh page sets `turbo: false`, and links to it then load it in full instead of swapping it in.
+
+```yaml
+jekyll_vitepress:
+  stylesheets: [/assets/css/site.css]
+  scripts: [/assets/js/site.js]
+  analytics:
+    plausible: https://plausible.io/js/pa-XXXXXXXX.js
+```
+{: data-title="_config.yml"}
+
+```yaml
+---
+layout: home
+stylesheets: [/assets/css/home.css]
+scripts: [/assets/js/home.js]
+---
+```
+{: data-title="index.md"}
+
 ### Footer and Doc Footer
 
 - `footer.enabled`
 - `footer.show_on_docs` (defaults to `false`; footer only shows on home page unless set to `true`)
 - `footer.message`
-- `footer.copyright`
+- `footer.brands`: logo links shown after the message, each with a `name`, a `url`, a `logo` (a path or URL, or `light` and `dark`) and an optional `height` in pixels (defaults to 32)
+- `footer.more`: a closing text link after the brands: `text` (defaults to "and more"), `url` and an optional `label` for screen readers
+- `footer.copyright` (with `built_with`, it starts the "Docs built with" line)
+- `footer.built_with: true` adds "Docs built with Jekyll VitePress"
 - `doc_footer.enabled`
 - `doc_footer.previous_label`
 - `doc_footer.next_label`
@@ -236,6 +286,13 @@ jekyll_vitepress:
     message: Released under the MIT License.
     copyright: © 2026-present You
     show_on_docs: false
+    brands:
+      - name: My Product
+        url: https://product.example.com
+        logo: { light: /assets/images/product.svg, dark: /assets/images/product-dark.svg }
+        height: 32
+    more: { text: and more, url: https://example.com/projects }
+    built_with: true
   doc_footer:
     enabled: true
     previous_label: Previous page

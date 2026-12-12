@@ -1,0 +1,42 @@
+{%- comment -%}
+  The global footer's text: footer.message, then footer.brands (logo links
+  shown after the message, such as "maker of" products) and footer.more, then
+  footer.copyright, then "Docs built with Jekyll VitePress" when
+  footer.built_with is on.
+{%- endcomment -%}
+{%- assign footer = include.footer -%}
+{%- if footer.message -%}
+  <p class="message">{{ footer.message }}</p>
+{%- endif -%}
+{%- if footer.brands or footer.more or footer.copyright or footer.built_with -%}
+  <p class="copyright">
+    {%- if footer.brands or footer.more -%}
+      <span class="footer-brand-links">
+        {%- for brand in footer.brands -%}
+          <a href="{{ brand.url }}" class="footer-brand-link" target="_blank" rel="noreferrer"{% if brand.height %} style="--footer-brand-logo-height: {{ brand.height }}px"{% endif %}>
+            {%- assign brand_logo = brand.logo -%}
+            {%- assign light = brand_logo.light | default: brand_logo -%}
+            {%- assign dark = brand_logo.dark | default: light -%}
+            {%- unless light contains '://' -%}{%- assign light = light | relative_url -%}{%- endunless -%}
+            {%- unless dark contains '://' -%}{%- assign dark = dark | relative_url -%}{%- endunless -%}
+            {%- if brand_logo.light -%}
+              <img class="footer-brand-logo theme-image light" src="{{ light }}" alt="{{ brand.name | escape }}">
+              <img class="footer-brand-logo theme-image dark" src="{{ dark }}" alt="{{ brand.name | escape }}">
+            {%- elsif brand_logo -%}
+              <img class="footer-brand-logo" src="{{ light }}" alt="{{ brand.name | escape }}">
+            {%- else -%}
+              {{ brand.name }}
+            {%- endif -%}
+          </a>
+        {%- endfor -%}
+        {%- if footer.more -%}
+          <a href="{{ footer.more.url }}" target="_blank" rel="noreferrer"{% if footer.more.label %} aria-label="{{ footer.more.label | escape }}"{% endif %}>{{ footer.more.text | default: 'and more' }}</a>
+        {%- endif -%}
+      </span>
+      {%- if footer.copyright or footer.built_with -%}<br>{%- endif -%}
+    {%- endif -%}
+    {%- if footer.built_with -%}
+      <span class="footer-built-with">{% if footer.copyright %}{{ footer.copyright }} {% endif %}Docs built with <a href="https://jekyll-vitepress.dev" target="_blank" rel="noreferrer">Jekyll VitePress</a>.</span>
+    {%- elsif footer.copyright -%}{{ footer.copyright }}{%- endif -%}
+  </p>
+{%- endif -%}
