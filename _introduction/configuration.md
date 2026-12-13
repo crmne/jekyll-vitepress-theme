@@ -1,7 +1,7 @@
 ---
 title: Configuration
 nav_order: 3
-description: Configure branding, nav, sidebars, edit links, and theme tokens.
+description: "Configure your Jekyll docs: branding, top navigation, sidebar groups, edit links, social links and theme colours."
 ---
 
 All theme configuration follows a Jekyll-native pattern: rendering options go in `_config.yml` under `jekyll_vitepress`, while navigation and other displayed lists go in `_data/*.yml` files. There's nothing custom to learn. If you know Jekyll, you already know how this works.

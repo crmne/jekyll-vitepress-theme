@@ -1,5 +1,5 @@
 title: Jekyll VitePress Theme
-description: Jekyll VitePress Theme is a VitePress-style documentation theme and plugin for Jekyll with Jekyll-first extensions beyond baseline VitePress.
+description: "Jekyll VitePress Theme is a Jekyll documentation theme with VitePress's design: sidebar, outline, search, dark mode, page changes without reloads, versions, SEO and llms.txt, from one Ruby gem."
 url: "https://jekyll-vitepress.dev"
 baseurl: ""
 lang: en-US

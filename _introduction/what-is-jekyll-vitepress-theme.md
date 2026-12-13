@@ -1,7 +1,9 @@
 ---
 title: What Is Jekyll VitePress Theme?
 nav_order: 1
-description: What Jekyll is, and what this theme adds on top.
+description: "A Jekyll documentation theme with VitePress's design: sidebar, outline, search, dark mode, page changes without reloads, versions and llms.txt, from one gem."
+seo:
+  title: A VitePress-style documentation theme for Jekyll
 ---
 
 [Jekyll](https://jekyllrb.com/) is a static site generator written in [Ruby](https://www.ruby-lang.org/). It turns [Markdown](https://www.markdownguide.org/), [Liquid](https://shopify.github.io/liquid/) templates, and [data files](https://jekyllrb.com/docs/datafiles/) into static HTML you can deploy almost anywhere. There is no application server and no database, just files on a CDN.

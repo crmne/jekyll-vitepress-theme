@@ -1,7 +1,9 @@
 ---
 title: SEO and Discovery
 nav_order: 4
-description: Ship canonical metadata, social cards, structured data, sitemap, robots controls, and multilingual alternates with every docs site.
+description: "SEO for Jekyll documentation: canonical links, Open Graph and Twitter cards, drawn social cards, JSON-LD, sitemap, robots.txt, llms.txt and IndexNow."
+seo:
+  title: SEO for Jekyll documentation sites
 ---
 
 Jekyll VitePress Theme makes the indexing signals for a documentation site part of the theme instead of an optional assembly of plugins. The HTML head, JSON-LD graph, sitemap, and robots file all use the same canonical URL resolver, including `baseurl` when the site is published below a path.

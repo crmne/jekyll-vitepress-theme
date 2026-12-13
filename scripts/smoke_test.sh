@@ -43,8 +43,8 @@ if grep -qE '<a[^>]+href="/[^"]+\.md"' "${SITE_DIR}/getting-started/index.html";
   echo "Smoke test failed: Markdown duplicate exposed as a crawlable link"
   exit 1
 fi
-grep -q '\[Getting Started\](https://jekyll-vitepress.dev/getting-started/)' "${SITE_DIR}/llms.txt" || { echo "Smoke test failed: canonical docs missing from llms.txt"; exit 1; }
-grep -q '^# Getting Started$' "${SITE_DIR}/llms-full.txt" || { echo "Smoke test failed: docs content missing from llms-full.txt"; exit 1; }
+grep -q '\[Set up a Jekyll documentation site\](https://jekyll-vitepress.dev/getting-started/)' "${SITE_DIR}/llms.txt" || { echo "Smoke test failed: canonical docs missing from llms.txt"; exit 1; }
+grep -q '^# Set up a Jekyll documentation site$' "${SITE_DIR}/llms-full.txt" || { echo "Smoke test failed: docs content missing from llms-full.txt"; exit 1; }
 grep -q 'This guide walks you through installing the theme' "${SITE_DIR}/llms-full.txt" || { echo "Smoke test failed: full docs body missing from llms-full.txt"; exit 1; }
 
 json_ld_count="$(grep -c 'application/ld+json' "${SITE_DIR}/getting-started/index.html")"

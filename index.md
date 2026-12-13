@@ -1,11 +1,12 @@
 ---
 layout: home
 title: Jekyll VitePress Theme
-description: "A Ruby gem that gives Jekyll docs the VitePress look: sidebar, search, dark mode, pages that change without a reload, SEO and llms.txt."
+description: "A Jekyll documentation theme with VitePress's design: sidebar, search, dark mode, pages that change without a reload, versions, SEO and llms.txt, from one Ruby gem."
 permalink: /
 markdown_styles: false
 seo:
-  title: Jekyll Documentation Theme
+  title: "Jekyll VitePress Theme: a Jekyll documentation theme with VitePress's design"
+  full_title: true
   image:
     path: /docs/assets/home/social-card.png
     alt: "Jekyll VitePress Theme: Ruby Deserves Beautiful Documentation, beside a docs page built with it"
@@ -16,7 +17,7 @@ hero:
   text: Ruby Deserves Beautiful Documentation
   tagline: Add one gem and your Jekyll docs get the VitePress sidebar, search, outline and dark mode, and pages change without reloading the whole page.
   install: bundle add jekyll-vitepress-theme
-  note: '[Compare with VitePress](/vitepress-parity/) · [Read the story](https://paolino.me/ruby-deserves-beautiful-documentation/){:target="_blank" rel="noreferrer"}'
+  note: '[Compare with VitePress](/vitepress-parity/) · [Coming from Just the Docs?](/coming-from-just-the-docs/) · [Read the story](https://paolino.me/ruby-deserves-beautiful-documentation/){:target="_blank" rel="noreferrer"}'
 ---
 
 {::nomarkdown}

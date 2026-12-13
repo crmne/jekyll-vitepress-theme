@@ -1,7 +1,9 @@
 ---
 title: Search and Outline
 nav_order: 5
-description: Keyboard search, generated index, and active heading tracking.
+description: "Built-in search for Jekyll documentation, opened with / or Ctrl K and generated at build time, plus an outline that follows the heading you're reading."
+seo:
+  title: Search for Jekyll documentation sites
 ---
 
 ## Local search

@@ -1,7 +1,9 @@
 ---
 title: Code Blocks
 nav_order: 2
-description: Copy buttons, language labels, syntax palettes, and file-title icons.
+description: "Jekyll code blocks with copy buttons, language labels, file titles with icons and light and dark syntax themes."
+seo:
+  title: Code blocks with copy buttons and file titles in Jekyll
 ---
 
 {% capture vitepress_parity_link %}{% link _reference/vitepress-parity.md %}{% endcapture %}

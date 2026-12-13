@@ -1,7 +1,7 @@
 ---
 title: Custom Blocks
 nav_order: 3
-description: VitePress-style custom containers for tips, warnings, details, and other highlighted content.
+description: "VitePress custom containers in Jekyll: tip, warning, danger, details and other highlighted blocks for your docs."
 ---
 
 {% capture vitepress_parity_link %}{% link _reference/vitepress-parity.md %}{% endcapture %}

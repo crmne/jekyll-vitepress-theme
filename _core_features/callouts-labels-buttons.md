@@ -1,7 +1,9 @@
 ---
 title: Callouts, Labels, and Buttons
 nav_order: 4
-description: Just the Docs-style callouts, inline labels, and reusable project buttons.
+description: "Callouts and labels in Jekyll with Just the Docs syntax, rendered as VitePress custom blocks, plus GitHub star, sponsor and gem download buttons."
+seo:
+  title: Callouts, labels and buttons for Jekyll docs
 ---
 
 {% assign extensions_link = '/extensions-to-vitepress/' | relative_url %}

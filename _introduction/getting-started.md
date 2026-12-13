@@ -1,7 +1,9 @@
 ---
 title: Getting Started
 nav_order: 2
-description: Install and run Jekyll VitePress Theme in a few minutes.
+description: "Set up a Jekyll documentation site with VitePress's design in a few minutes: add the gem, configure the sidebar and run it locally."
+seo:
+  title: Set up a Jekyll documentation site
 ---
 
 {% capture vitepress_parity_link %}{% link _reference/vitepress-parity.md %}{% endcapture %}
