@@ -1,5 +1,5 @@
 # Tools to build and test the theme. The checkout is mounted at run time.
-FROM ruby:3.4
+FROM ruby:4.0
 
 # libvips draws the social cards; Node runs the linters.
 RUN apt-get update \
