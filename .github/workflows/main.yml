@@ -136,7 +136,7 @@ jobs:
     uses: ./.github/workflows/release.yml
     permissions:
       contents: write
-    secrets: inherit
+      id-token: write
 
   # A release made with GITHUB_TOKEN does not start other workflows, so the
   # stable docs are published from here once the release exists.
