@@ -56,7 +56,7 @@ jobs:
     outputs:
       indexnow: ${{ steps.indexnow.outputs.enabled }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           # Releases trigger a deploy too, but /next/ must still be the
           # default branch, and every release tag must be there to build.
@@ -88,7 +88,7 @@ jobs:
 
       - name: Set up Pages
         id: pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
       - name: Build docs
         working-directory: ${{ inputs.docs-directory }}
@@ -115,14 +115,14 @@ jobs:
           SITE: ${{ inputs.docs-directory }}/_site
         run: ruby .github/scripts/indexnow.rb plan "$SITE" "$RUNNER_TEMP/indexnow.json"
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: steps.indexnow.outputs.enabled == 'true'
         with:
           name: indexnow
           path: ${{ runner.temp }}/indexnow.json
           retention-days: 1
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: ${{ inputs.docs-directory }}/_site
 
@@ -134,7 +134,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
 
   indexnow:
     needs: [build, deploy]
@@ -143,11 +143,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           sparse-checkout: .github/scripts
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: indexnow
 
